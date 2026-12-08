@@ -82,3 +82,63 @@
     b.addEventListener("pointerleave", () => b.style.transform = "");
   });
 })();
+
+// Identity, smooth scroll, hero type, cursor
+(() => {
+  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const fab = document.querySelector(".fab"), root = document.documentElement;
+  const onScroll = () => {
+    fab.classList.toggle("show", scrollY > 600 && document.getElementById("contact").getBoundingClientRect().top > innerHeight * .6);
+    root.style.setProperty("--sp", Math.min(scrollY / 700, 1));
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (rm) return;
+
+  // Split the headline into words for a staggered rise; text is unchanged
+  const h1 = document.querySelector("h1");
+  h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}"><span>${w}</span></span>`).join(" ");
+
+  if (!fine) return;
+
+  // Inertial wheel scrolling
+  let cur = 0, tgt = 0, raf = 0;
+  const max = () => root.scrollHeight - innerHeight;
+  const tick = () => {
+    cur += (tgt - cur) * .1;
+    if (Math.abs(tgt - cur) < .5) { cur = tgt; raf = 0; }
+    scrollTo({ top: cur, behavior: "instant" });
+    if (raf) raf = requestAnimationFrame(tick);
+  };
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || e.target.closest("textarea,dialog,select")) return;
+    e.preventDefault();
+    if (!raf) { cur = tgt = scrollY; raf = requestAnimationFrame(tick); }
+    tgt = Math.max(0, Math.min(tgt + e.deltaY * (e.deltaMode === 1 ? 32 : 1), max()));
+  }, { passive: false });
+
+  // Cursor ring that grows over links and buttons
+  const c = document.createElement("div"); c.className = "cursor"; document.body.append(c);
+  let x = 0, y = 0, cx = 0, cy = 0;
+  addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; c.classList.add("on"); c.classList.toggle("big", !!e.target.closest("a,button,summary,input,select,textarea")); });
+  (function loop() { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+})();
+
+// Count-up highlights and publication filter
+(() => {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, t0 = performance.now();
+      const step = t => { const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    document.querySelectorAll("[data-count]").forEach(n => { n.textContent = "0"; io.observe(n); });
+  }
+  const chips = document.querySelectorAll(".chip");
+  chips.forEach(c => c.addEventListener("click", () => {
+    chips.forEach(x => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", x === c); });
+    document.querySelectorAll(".paper").forEach(p => { p.hidden = !!c.dataset.f && !p.querySelector(".v").textContent.includes(c.dataset.f); });
+  }));
+})();
