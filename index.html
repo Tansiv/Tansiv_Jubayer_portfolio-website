@@ -18,6 +18,8 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
   <div class="wrap bar">
@@ -37,7 +39,9 @@
     <p class="proof">Four co-authored publications. A hybrid LSTM–XGBoost forecast with 15% lower RMSE. 99K+ retail transactions analysed.</p>
     <p class="cta"><a class="btn" href="mailto:jtansiv@gmail.com">Email me</a><a class="link" href="assets/Tansiv_Jubayer_CV.pdf">Download CV (PDF)</a></p>
   </div>
-  <figure class="chart">
+  <svg class="orb o1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 7"/><circle cx="50" cy="10" r="5" fill="currentColor"/></svg>
+  <svg class="orb o2" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6v48M6 30h48" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+  <figure class="chart" data-tilt>
     <svg viewBox="0 0 480 300" role="img" aria-labelledby="ct cd">
       <title id="ct">Illustrative forecast chart</title>
       <desc id="cd">A line of observed values rises with seasonal swings, then continues as a forecast with a widening uncertainty band.</desc>
@@ -58,11 +62,11 @@
   <div class="body">
     <details class="proj">
       <summary><h3>Retail transactions analysis</h3><span class="m">99K+ transactions</span></summary>
-      <div class="pb"><p>Cleaned, modelled and explored 99K+ retail transactions, then reported the findings in Power BI.</p><ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li></ul></div>
+      <div class="pb"><div class="thumb" role="img" aria-label="Bar chart illustration. Replace with a project screenshot or GIF."><svg viewBox="0 0 320 120" preserveAspectRatio="none"><g><rect x="18" y="70" width="30" height="40"/><rect x="62" y="50" width="30" height="60"/><rect x="106" y="62" width="30" height="48"/><rect x="150" y="30" width="30" height="80"/><rect x="194" y="44" width="30" height="66"/><rect x="238" y="18" width="30" height="92"/><rect x="282" y="36" width="24" height="74"/></g></svg></div><!-- Swap .thumb for <img src="assets/project.png" alt="..."> or a GIF --><p>Cleaned, modelled and explored 99K+ retail transactions, then reported the findings in Power BI.</p><ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li></ul></div>
     </details>
     <details class="proj">
       <summary><h3>Green energy demand forecasting</h3><span class="m">15% lower RMSE</span></summary>
-      <div class="pb"><p>Hybrid LSTM–XGBoost forecasting for Bangladesh's divisions, with engineered features and an optimised ETL pipeline. The RMSE figure is as reported in the IEEE COMPAS 2025 paper.</p><ul class="tags"><li>Python</li><li>LSTM</li><li>XGBoost</li><li>ETL</li></ul></div>
+      <div class="pb"><div class="thumb" role="img" aria-label="Line chart illustration. Replace with a project screenshot or GIF."><svg viewBox="0 0 320 120" preserveAspectRatio="none"><path class="ar" d="M10 100L60 80L110 90L160 55L210 65L260 30L310 20V120H10Z"/><path class="ln" pathLength="1" d="M10 100L60 80L110 90L160 55L210 65L260 30L310 20"/></svg></div><p>Hybrid LSTM–XGBoost forecasting for Bangladesh's divisions, with engineered features and an optimised ETL pipeline. The RMSE figure is as reported in the IEEE COMPAS 2025 paper.</p><ul class="tags"><li>Python</li><li>LSTM</li><li>XGBoost</li><li>ETL</li></ul></div>
     </details>
     <!-- Copy a <details class="proj"> block for each remaining project. Keep the text static HTML so search engines can read it. Add Challenge, Approach and Outcome as <p> lines and a GitHub link. -->
   </div>
