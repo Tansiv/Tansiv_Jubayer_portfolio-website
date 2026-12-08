@@ -9,12 +9,11 @@
 <meta property="og:description" content="Data analysis, data engineering, machine learning and AI automation.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tansiv.github.io/Tansiv_Jubayer_portfolio-website/assets/my_photo.jpg">
-<meta name="theme-color" content="#eef2f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1523" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c1a" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,7 +23,7 @@
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect class="fr" x="2" y="2" width="44" height="44" rx="13"/><path class="st" pathLength="1" d="M11 15H27M19 15V34M35 15V29Q35 36 28 36"/><circle class="dot" cx="35" cy="15" r="3.5"/></svg>Tansiv Jubayer</a>
+    <a class="brand" href="#top">Tansiv Jubayer</a>
     <nav aria-label="Primary">
       <a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
     </nav>
@@ -43,6 +42,8 @@
   <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <svg class="orb o1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 7"/><circle cx="50" cy="10" r="5" fill="currentColor"/></svg>
   <svg class="orb o2" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6v48M6 30h48" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="hero-art">
+  <figure class="me" data-tilt><img src="assets/my_photo.jpg" alt="Portrait of Tansiv Jubayer" width="440" height="550" fetchpriority="high"></figure>
   <figure class="chart" data-tilt>
     <svg viewBox="0 0 480 300" role="img" aria-labelledby="ct cd">
       <title id="ct">Illustrative forecast chart</title>
@@ -57,26 +58,35 @@
     </svg>
     <figcaption>Illustration with synthetic data, not a published result. Replace it with a figure from your own paper.</figcaption>
   </figure>
+  </div>
 </section>
+
+<section class="stats wrap" aria-label="Highlights"><dl>
+  <div><dt>Co-authored publications</dt><dd><b data-count="4">4</b></dd></div>
+  <div><dt>Retail transactions analysed</dt><dd><b data-count="99">99</b>K+</dd></div>
+  <div><dt>Lower forecasting RMSE, as reported</dt><dd><b data-count="15">15</b>%</dd></div>
+  <div><dt>Sugarcane disease detection accuracy, as reported</dt><dd><b data-count="92">92</b>%</dd></div>
+</dl></section>
 
 <section class="sec wrap" id="work" aria-labelledby="h-work">
   <h2 id="h-work">Selected work</h2>
   <div class="body">
-    <details class="proj">
+    <details class="proj" open>
       <summary><h3>Retail transactions analysis</h3><span class="m">99K+ transactions</span></summary>
       <div class="pb"><div class="thumb" role="img" aria-label="Bar chart illustration. Replace with a project screenshot or GIF."><svg viewBox="0 0 320 120" preserveAspectRatio="none"><g><rect x="18" y="70" width="30" height="40"/><rect x="62" y="50" width="30" height="60"/><rect x="106" y="62" width="30" height="48"/><rect x="150" y="30" width="30" height="80"/><rect x="194" y="44" width="30" height="66"/><rect x="238" y="18" width="30" height="92"/><rect x="282" y="36" width="24" height="74"/></g></svg></div><!-- Swap .thumb for <img src="assets/project.png" alt="..."> or a GIF --><p>Cleaned, modelled and explored 99K+ retail transactions, then reported the findings in Power BI.</p><ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li></ul></div>
     </details>
-    <details class="proj">
+    <details class="proj" open>
       <summary><h3>Green energy demand forecasting</h3><span class="m">15% lower RMSE</span></summary>
       <div class="pb"><div class="thumb" role="img" aria-label="Line chart illustration. Replace with a project screenshot or GIF."><svg viewBox="0 0 320 120" preserveAspectRatio="none"><path class="ar" d="M10 100L60 80L110 90L160 55L210 65L260 30L310 20V120H10Z"/><path class="ln" pathLength="1" d="M10 100L60 80L110 90L160 55L210 65L260 30L310 20"/></svg></div><p>Hybrid LSTM–XGBoost forecasting for Bangladesh's divisions, with engineered features and an optimised ETL pipeline. The RMSE figure is as reported in the IEEE COMPAS 2025 paper.</p><ul class="tags"><li>Python</li><li>LSTM</li><li>XGBoost</li><li>ETL</li></ul></div>
     </details>
-    <!-- Copy a <details class="proj"> block for each remaining project. Keep the text static HTML so search engines can read it. Add Challenge, Approach and Outcome as <p> lines and a GitHub link. -->
+    <!-- Copy a <details class="proj" open> block for each remaining project. Keep the text static HTML so search engines can read it. Add Challenge, Approach and Outcome as <p> lines and a GitHub link. -->
   </div>
 </section>
 
 <section class="sec wrap" id="research" aria-labelledby="h-res">
   <h2 id="h-res">Research</h2>
   <div class="body">
+    <div class="chips" role="group" aria-label="Filter publications"><button type="button" class="chip on" data-f="" aria-pressed="true">All</button><button type="button" class="chip" data-f="IEEE" aria-pressed="false">IEEE</button><button type="button" class="chip" data-f="Springer" aria-pressed="false">Springer</button></div>
     <article class="paper"><p class="v">IEEE COMPAS 2025</p><div><h3>Comparative Forecasting of Sustainable and Green Energy Demand Across Bangladesh's Divisions</h3><p>Hybrid LSTM–XGBoost forecasting with engineered features and an optimised ETL pipeline; 15% reported RMSE reduction.</p></div></article>
     <article class="paper"><p class="v">IEEE QPAIN 2025</p><div><h3>REMP: A Swin Transformer-Powered Approach to Classifying Rare and Endangered Medicinal Plants</h3><p>Transformer-based classification with a reported 10–12% precision improvement over CNN baselines.</p></div></article>
     <article class="paper"><p class="v">Springer ICIDA 2024</p><div><h3>Detection of Sugarcane Leaf Diseases Using Custom CNN and ResNet50</h3><p>Compared a custom CNN with fine-tuned ResNet50, using transfer learning and image augmentation; 92% reported accuracy.</p></div></article>
@@ -88,7 +98,6 @@
 <section class="sec wrap" id="about" aria-labelledby="h-about">
   <h2 id="h-about">About</h2>
   <div class="body about">
-    <img src="assets/my_photo.jpg" alt="Portrait of Tansiv Jubayer" width="220" height="280" loading="lazy">
     <div>
       <p>I'm a Computer Science and Engineering graduate from East West University, specialising in data science and machine learning. My work spans data analysis, predictive modelling, computer vision, time-series forecasting and software development.</p>
       <p>I like turning messy data and complex ideas into clear insights and usable systems, and I'm building skills in AI automation and workflow design so the results stay maintainable and measurable.</p>
