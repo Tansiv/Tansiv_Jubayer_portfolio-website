@@ -51,3 +51,34 @@
     location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 })();
+
+// Motion and depth layer
+(() => {
+  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bar = document.querySelector(".progress");
+  const sync = () => { const d = document.documentElement; bar.style.transform = `scaleX(${d.scrollTop / ((d.scrollHeight - d.clientHeight) || 1)})`; };
+  addEventListener("scroll", sync, { passive: true }); sync();
+  document.querySelectorAll(".proj,.paper,.chart,.kit div").forEach(el => el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", e.clientX - r.left + "px"); el.style.setProperty("--my", e.clientY - r.top + "px");
+  }));
+  if (rm) return;
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".sec h2,.proj,.paper,.kit div,.about>*,.contact>*").forEach((el, i) => {
+    el.classList.add("rv"); el.style.setProperty("--d", (i % 4) * 80 + "ms"); io.observe(el);
+  });
+  document.querySelectorAll("[data-tilt]").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+    });
+    el.addEventListener("pointerleave", () => el.style.transform = "");
+  });
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("pointermove", e => { hero.style.setProperty("--px", e.clientX / innerWidth - .5); hero.style.setProperty("--py", e.clientY / innerHeight - .5); });
+  document.querySelectorAll(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener("pointerleave", () => b.style.transform = "");
+  });
+})();
