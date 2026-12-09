@@ -1,157 +1,1857 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tansiv Jubayer | Data Analyst & Data Engineer</title>
-<meta name="description" content="Dhaka-based data analyst and machine learning engineer. Python, SQL, Power BI, ETL, forecasting and applied AI. Four co-authored publications.">
-<meta property="og:title" content="Tansiv Jubayer | Data Analyst & Data Engineer">
-<meta property="og:description" content="Data analysis, data engineering, machine learning and AI automation.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://tansiv.github.io/Tansiv_Jubayer_portfolio-website/assets/my_photo.jpg">
-<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#080c1a" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090B">
+  <meta name="description" content="Portfolio of Tansiv Jubayer, a data analyst and machine learning professional specialising in predictive modelling, deep learning, analytics and AI automation.">
+  <meta property="og:title" content="Tansiv Jubayer | Data, Machine Learning & AI Automation">
+  <meta property="og:description" content="Published machine learning research, practical analytics and intelligent automation.">
+  <meta property="og:type" content="website">
+
+  <title>Tansiv Jubayer | Data, Machine Learning & AI Automation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("tj-theme");
+      const preferredTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = savedTheme || preferredTheme;
+    } catch {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg:#09090B;
+      --bg-soft:#0E0F13;
+      --surface:rgba(255,255,255,.038);
+      --surface-solid:#121318;
+      --surface-hover:rgba(255,255,255,.065);
+      --line:rgba(255,255,255,.09);
+      --line-strong:rgba(255,255,255,.18);
+      --text:#F8FAFC;
+      --muted:#A1A7B3;
+      --quiet:#69707E;
+      --indigo:#7477FF;
+      --indigo-deep:#5558DC;
+      --indigo-soft:rgba(99,102,241,.15);
+      --emerald:#18C992;
+      --emerald-soft:rgba(16,185,129,.14);
+      --shadow:0 28px 70px -42px rgba(0,0,0,.9);
+      --display:"Space Grotesk",sans-serif;
+      --body:"Inter",sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --ease:cubic-bezier(.16,1,.3,1);
+      --radius:22px;
+      --max:1180px;
+    }
+
+    html[data-theme="light"] {
+      --bg:#F5F6FA;
+      --bg-soft:#ECEEF5;
+      --surface:rgba(255,255,255,.76);
+      --surface-solid:#FFFFFF;
+      --surface-hover:rgba(255,255,255,.96);
+      --line:rgba(25,27,39,.10);
+      --line-strong:rgba(25,27,39,.19);
+      --text:#161821;
+      --muted:#5E6472;
+      --quiet:#858B98;
+      --indigo:#5357D9;
+      --indigo-deep:#4448C0;
+      --indigo-soft:rgba(83,87,217,.11);
+      --emerald:#078A66;
+      --emerald-soft:rgba(7,138,102,.10);
+      --shadow:0 28px 70px -42px rgba(45,47,70,.38);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      overflow-x:hidden;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 82% 0,var(--indigo-soft),transparent 31rem),
+        radial-gradient(circle at 3% 34%,var(--emerald-soft),transparent 28rem),
+        var(--bg);
+      font:16px/1.65 var(--body);
+      -webkit-font-smoothing:antialiased;
+      transition:background-color .35s,color .35s;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.026;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{color:inherit}
+    svg,canvas{display:block;max-width:100%}
+    ::selection{color:#fff;background:var(--emerald)}
+    :focus-visible{outline:2px solid var(--emerald);outline-offset:4px}
+
+    .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .section{position:relative;padding:104px 0;scroll-margin-top:92px}
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:40px;
+      margin-bottom:46px;
+    }
+
+    h1,h2,h3,h4,p{margin-top:0}
+    h1,h2,h3,h4{
+      font-family:var(--display);
+      line-height:1.08;
+      letter-spacing:-.035em;
+    }
+    h1{margin-bottom:25px;font-size:clamp(3.1rem,7.3vw,6.8rem)}
+    h2{margin-bottom:14px;font-size:clamp(2.25rem,4.6vw,4.1rem)}
+    h3{font-size:1.4rem}
+    p:last-child{margin-bottom:0}
+
+    .lead{max-width:660px;color:var(--muted);font-size:clamp(1rem,1.55vw,1.16rem)}
+    .section-head .lead{max-width:440px;margin-bottom:3px}
+    .gradient{
+      color:transparent;
+      background:linear-gradient(100deg,#AEB0FF,var(--indigo) 43%,var(--emerald));
+      background-clip:text;
+      -webkit-background-clip:text;
+    }
+    .eyebrow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+      color:var(--emerald);
+      font:600 .73rem/1 var(--mono);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .eyebrow::before{content:"";width:25px;height:1px;background:currentColor}
+    .mono{font-family:var(--mono)}
+    .sr-only{
+      position:absolute!important;
+      width:1px;height:1px;
+      padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0;
+    }
+
+    .glass{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--surface);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      transition:background .35s,border-color .35s,box-shadow .35s;
+    }
+    .spotlight::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:0;
+      opacity:0;
+      pointer-events:none;
+      background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),var(--indigo-soft),transparent 47%);
+      transition:opacity .35s;
+    }
+    .spotlight:hover::before{opacity:1}
+    .spotlight>*{position:relative;z-index:1}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:var(--surface);
+      font:500 .7rem/1.3 var(--mono);
+    }
+    .pill.green{color:var(--emerald);border-color:color-mix(in srgb,var(--emerald) 38%,transparent);background:var(--emerald-soft)}
+    .pill.indigo{color:var(--indigo);border-color:color-mix(in srgb,var(--indigo) 38%,transparent);background:var(--indigo-soft)}
+
+    .button{
+      min-height:48px;
+      padding:0 20px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      border:1px solid transparent;
+      border-radius:999px;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .3s var(--ease),background .3s,border-color .3s,box-shadow .3s,color .3s;
+    }
+    .button.primary{
+      color:#fff;
+      background:linear-gradient(110deg,var(--indigo),var(--indigo-deep));
+      box-shadow:0 17px 35px -18px color-mix(in srgb,var(--indigo) 85%,transparent);
+    }
+    .button.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px -17px color-mix(in srgb,var(--indigo) 90%,transparent)}
+    .button.secondary{border-color:var(--line-strong);background:var(--surface)}
+    .button.secondary:hover{transform:translateY(-2px);border-color:var(--emerald);background:var(--emerald-soft)}
+    .button.small{min-height:38px;padding:0 14px;font-size:.8rem}
+    .icon{width:18px;height:18px}
+
+    /* Bespoke identity */
+    .brand{display:flex;align-items:center;gap:11px;font:700 .92rem var(--display)}
+    .brand-mark{
+      width:39px;height:39px;
+      filter:drop-shadow(0 8px 16px rgba(83,87,217,.25));
+      transition:transform .5s var(--ease),filter .5s;
+    }
+    .brand:hover .brand-mark{transform:rotate(-5deg) scale(1.05);filter:drop-shadow(0 10px 22px rgba(16,185,129,.32))}
+    .brand-word{display:grid;line-height:1.03}
+    .brand-word small{margin-top:3px;color:var(--quiet);font:500 .55rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
+
+    /* Navigation */
+    .nav{
+      position:fixed;
+      top:16px;
+      left:50%;
+      z-index:100;
+      width:min(1100px,calc(100% - 28px));
+      min-height:64px;
+      padding:7px 8px 7px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      transform:translateX(-50%);
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:color-mix(in srgb,var(--bg) 78%,transparent);
+      box-shadow:0 18px 52px -30px #000;
+      backdrop-filter:blur(22px) saturate(135%);
+      -webkit-backdrop-filter:blur(22px) saturate(135%);
+      transition:background .35s,border-color .35s;
+    }
+    .nav-links{display:flex;gap:3px}
+    .nav-links a{
+      padding:8px 11px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:.81rem;
+      transition:color .25s,background .25s,transform .25s;
+    }
+    .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface-hover)}
+    .nav-actions{display:flex;align-items:center;gap:7px}
+    .availability{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      font:500 .67rem/1 var(--mono);
+    }
+    .status-dot{
+      width:7px;height:7px;
+      border-radius:50%;
+      background:var(--emerald);
+      box-shadow:0 0 0 5px var(--emerald-soft);
+      animation:pulse 2s infinite;
+    }
+    @keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
+    .icon-button{
+      width:40px;height:40px;
+      padding:0;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--line);
+      border-radius:50%;
+      background:var(--surface);
+      cursor:pointer;
+      transition:transform .3s var(--ease),border-color .25s,background .25s;
+    }
+    .icon-button:hover{transform:translateY(-2px) rotate(4deg);border-color:var(--indigo);background:var(--indigo-soft)}
+    .theme-icon-sun,.theme-icon-moon{grid-area:1/1;transition:opacity .3s,transform .4s var(--ease)}
+    html[data-theme="dark"] .theme-icon-sun{opacity:1;transform:rotate(0)}
+    html[data-theme="dark"] .theme-icon-moon{opacity:0;transform:rotate(-45deg) scale(.6)}
+    html[data-theme="light"] .theme-icon-sun{opacity:0;transform:rotate(45deg) scale(.6)}
+    html[data-theme="light"] .theme-icon-moon{opacity:1;transform:rotate(0)}
+    .menu-button{display:none}
+
+    .mobile-menu{
+      position:fixed;
+      inset:0;
+      z-index:90;
+      display:none;
+      place-items:center;
+      background:color-mix(in srgb,var(--bg) 94%,transparent);
+      backdrop-filter:blur(22px);
+    }
+    .mobile-menu.open{display:grid;animation:menuIn .35s var(--ease)}
+    @keyframes menuIn{from{opacity:0;transform:scale(.98)}}
+    .mobile-links{display:grid;gap:4px;text-align:center}
+    .mobile-links a{padding:8px;font:600 1.8rem var(--display)}
+
+    /* Hero */
+    .hero{min-height:100svh;padding:126px 0 62px;display:flex;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+    .hero-kicker{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+    .role-wrap{display:block;position:relative;min-height:1.13em}
+    .role-keeper{visibility:hidden}
+    #role{position:absolute;left:0;top:0;color:var(--emerald)}
+    .caret{
+      display:inline-block;
+      width:3px;height:.75em;
+      margin-left:5px;
+      background:var(--emerald);
+      vertical-align:.02em;
+      animation:blink .9s ease-in-out infinite;
+    }
+    @keyframes blink{50%{opacity:.12}}
+    .hero-copy .lead{margin-bottom:30px}
+    .hero-actions,.hero-socials{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-socials{margin-top:15px}
+    .social-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:var(--surface);
+      font-size:.78rem;
+      transition:.3s var(--ease);
+    }
+    .social-link:hover{color:var(--text);border-color:var(--emerald);transform:translateY(-2px)}
+    .social-link svg{width:16px;height:16px}
+    .hero-proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}
+    .hero-proof div{padding-right:24px;border-right:1px solid var(--line)}
+    .hero-proof div:last-child{border:0}
+    .hero-proof b{display:block;font:600 1.15rem/1.25 var(--display);font-variant-numeric:tabular-nums}
+    .hero-proof span{color:var(--quiet);font:400 .67rem/1 var(--mono)}
+
+    .hero-visual{position:relative;min-height:550px}
+    #network{
+      position:absolute;
+      inset:0;
+      width:100%;height:100%;
+      border:1px solid var(--line);
+      border-radius:30px;
+      background:
+        radial-gradient(circle at 50% 43%,var(--indigo-soft),transparent 38%),
+        linear-gradient(var(--line) 1px,transparent 1px),
+        linear-gradient(90deg,var(--line) 1px,transparent 1px);
+      background-size:auto,34px 34px,34px 34px;
+    }
+    .terminal{
+      position:absolute;
+      left:7%;right:7%;bottom:7%;
+      box-shadow:0 35px 80px -30px #000;
+    }
+    .terminal-bar{height:40px;padding:0 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+    .terminal-bar i{width:9px;height:9px;border-radius:50%;background:#FF5F57}
+    .terminal-bar i:nth-child(2){background:#FEBB2E}
+    .terminal-bar i:nth-child(3){background:#28C840}
+    .terminal-bar span{margin-left:auto;color:var(--quiet);font:400 .64rem var(--mono)}
+    .terminal-body{padding:20px;color:var(--muted);font:400 .75rem/1.9 var(--mono)}
+    .terminal-body .green{color:var(--emerald)}
+    .terminal-body .indigo{color:var(--indigo)}
+    .terminal-body .muted{color:var(--quiet)}
+
+    /* Profile */
+    .profile-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+    .profile-card,.metrics-card{padding:30px}
+    .profile-card h3{max-width:690px;margin:21px 0 15px;font-size:clamp(1.7rem,3vw,2.55rem)}
+    .profile-card p{max-width:720px;color:var(--muted)}
+    .value-strip{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:28px;
+    }
+    .value{
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:var(--surface);
+    }
+    .value strong{display:block;margin-bottom:5px;color:var(--emerald);font:600 .77rem var(--mono)}
+    .value span{color:var(--muted);font-size:.78rem}
+    .profile-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+
+    .location{
+      display:flex;justify-content:space-between;gap:15px;
+      margin-top:22px;padding-bottom:22px;
+      border-bottom:1px solid var(--line);
+    }
+    #localTime{font:600 1.65rem/1 var(--display);font-variant-numeric:tabular-nums}
+    .location span{color:var(--muted);font-size:.76rem}
+    .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .metric{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+    .metric b{display:block;color:var(--emerald);font:600 1.5rem/1 var(--display);font-variant-numeric:tabular-nums}
+    .metric span{color:var(--quiet);font:400 .64rem/1.35 var(--mono)}
+
+    /* Recruiter evidence console */
+    .evidence-shell{display:grid;grid-template-columns:260px 1fr;min-height:480px}
+    .evidence-nav{padding:22px;border-right:1px solid var(--line)}
+    .evidence-nav h3{margin-bottom:8px}
+    .evidence-nav p{color:var(--muted);font-size:.82rem}
+    .evidence-tabs{display:grid;gap:8px;margin-top:24px}
+    .evidence-tab{
+      width:100%;
+      padding:13px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border:1px solid transparent;
+      border-radius:13px;
+      color:var(--muted);
+      background:transparent;
+      text-align:left;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .evidence-tab:hover{color:var(--text);background:var(--surface)}
+    .evidence-tab.active{color:var(--text);border-color:var(--indigo);background:var(--indigo-soft)}
+    .evidence-tab span{font:500 .65rem var(--mono);color:var(--quiet)}
+    .evidence-main{padding:30px}
+    .evidence-panel{display:none}
+    .evidence-panel.active{display:block;animation:panelIn .45s var(--ease)}
+    @keyframes panelIn{from{opacity:0;transform:translateY(8px)}}
+    .evidence-panel h3{margin:17px 0 10px;font-size:2rem}
+    .evidence-panel>p{max-width:700px;color:var(--muted)}
+    .evidence-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px 0}
+    .evidence-kpi{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+    .evidence-kpi b{display:block;color:var(--emerald);font:700 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+    .evidence-kpi span{display:block;margin-top:8px;color:var(--muted);font-size:.74rem}
+    .proof-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+    .proof-list li{display:flex;gap:10px;color:var(--muted);font-size:.85rem}
+    .proof-list li::before{content:"↳";color:var(--emerald);font-family:var(--mono)}
+    .panel-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+
+    /* Experience */
+    .experience-list{display:grid;gap:18px}
+    .experience-card{display:grid;grid-template-columns:220px 1fr;gap:34px;padding:30px}
+    .experience-meta .date{color:var(--emerald);font:600 .72rem var(--mono)}
+    .experience-meta .company{display:block;margin-top:11px;color:var(--muted);font-size:.83rem}
+    .experience-copy h3{margin-bottom:10px;font-size:1.5rem}
+    .experience-copy p{color:var(--muted)}
+    .result-list{display:grid;gap:8px;margin:17px 0 0;padding:0;list-style:none}
+    .result-list li{display:flex;gap:10px;color:var(--muted);font-size:.86rem}
+    .result-list li::before{content:"→";color:var(--emerald);font-family:var(--mono)}
+
+    /* Projects */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:27px}
+    .filter{
+      padding:9px 15px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:transparent;
+      cursor:pointer;
+      font-size:.8rem;
+      transition:.25s;
+    }
+    .filter:hover,.filter.active{color:#fff;border-color:var(--indigo);background:var(--indigo)}
+    html[data-theme="light"] .filter.active{color:#fff}
+    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+    .project{
+      transform-style:preserve-3d;
+      transition:transform .2s,opacity .35s,border-color .3s;
+    }
+    .project:hover{border-color:var(--line-strong)}
+    .project.hidden{display:none}
+    .project-preview{
+      position:relative;
+      height:225px;
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(145deg,var(--indigo-soft),var(--emerald-soft));
+    }
+    .project-preview::before{
+      content:"";
+      position:absolute;
+      inset:20px;
+      border:1px solid var(--line);
+      border-radius:17px;
+      background:
+        linear-gradient(var(--line) 1px,transparent 1px),
+        linear-gradient(90deg,var(--line) 1px,transparent 1px),
+        var(--bg-soft);
+      background-size:24px 24px;
+      transform:translateZ(20px) rotate(-1deg);
+      box-shadow:0 30px 60px -30px #000;
+    }
+    .visual-bars{
+      position:absolute;
+      inset:54px 50px 44px;
+      z-index:2;
+      display:flex;
+      align-items:flex-end;
+      gap:9px;
+      transform:translateZ(34px);
+    }
+    .visual-bars i{
+      flex:1;
+      border-radius:7px 7px 2px 2px;
+      background:linear-gradient(var(--emerald),color-mix(in srgb,var(--emerald) 12%,transparent));
+      transform-origin:bottom;
+      animation:grow 1.3s var(--ease) both;
+    }
+    .visual-bars i:nth-child(2n){background:linear-gradient(var(--indigo),color-mix(in srgb,var(--indigo) 12%,transparent))}
+    @keyframes grow{from{transform:scaleY(.04)}}
+    .project-body{padding:24px}
+    .project-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:15px}
+    .project h3{margin-bottom:10px;font-size:1.45rem}
+    .project p{color:var(--muted);font-size:.86rem}
+    .project-result{
+      margin:18px 0;
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      color:var(--muted);
+      font-size:.8rem;
+    }
+    .project-result b{color:var(--emerald)}
+    .tags,.project-links{display:flex;gap:7px;flex-wrap:wrap}
+    .tags{margin-bottom:19px}
+
+    /* Publications, education and credentials */
+    .publication-list{display:grid;gap:11px}
+    .publication{
+      display:grid;
+      grid-template-columns:65px 1fr auto;
+      gap:22px;
+      align-items:center;
+      padding:22px 24px;
+      transition:transform .3s var(--ease),background .25s,border-color .25s;
+    }
+    .publication:hover{transform:translateX(4px);background:var(--surface-hover);border-color:var(--line-strong)}
+    .publication-number{color:var(--quiet);font:500 .74rem var(--mono)}
+    .publication h3{margin-bottom:6px;font-size:1.08rem}
+    .publication p{margin:0;color:var(--muted);font-size:.81rem}
+    .publication a{color:var(--indigo);font:600 .72rem var(--mono);white-space:nowrap}
+
+    .timeline{position:relative;max-width:960px;margin-inline:auto}
+    .timeline::before{
+      content:"";
+      position:absolute;
+      top:0;bottom:0;left:15px;width:2px;
+      background:linear-gradient(var(--emerald) var(--progress,0%),var(--line) var(--progress,0%));
+    }
+    .timeline-item{position:relative;padding-left:56px;margin-bottom:17px}
+    .timeline-dot{
+      position:absolute;
+      top:28px;left:7px;
+      width:18px;height:18px;
+      border:4px solid var(--bg);
+      border-radius:50%;
+      background:var(--quiet);
+      transition:.3s;
+    }
+    .timeline-item.visible .timeline-dot{background:var(--emerald);box-shadow:0 0 0 5px var(--emerald-soft)}
+    .timeline-card{padding:25px}
+    .timeline-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+    .timeline-card h3{margin-bottom:5px}
+    .institution{color:var(--emerald);font-size:.83rem}
+    .date{color:var(--quiet);font:400 .7rem var(--mono);white-space:nowrap}
+    .timeline-summary{margin:15px 0 0;color:var(--muted);font-size:.88rem}
+    .expand{
+      margin-top:15px;
+      padding:0;
+      border:0;
+      color:var(--indigo);
+      background:none;
+      cursor:pointer;
+      font:600 .73rem var(--mono)
+    }
+    .details{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+    .details>div{overflow:hidden}
+    .details ul{margin:15px 0 0;padding-left:19px;color:var(--muted);font-size:.84rem}
+    .timeline-card.open .details{grid-template-rows:1fr}
+
+    .credential-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .credential{padding:24px}
+    .credential .issuer{color:var(--emerald);font-size:.76rem}
+    .credential h3{margin:14px 0 9px;font-size:1.15rem}
+    .credential p{color:var(--muted);font-size:.81rem}
+    .credential a{display:inline-block;margin-top:9px;color:var(--indigo);font:600 .71rem var(--mono)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+    .contact-copy,.contact-form{padding:36px}
+    .contact-copy p{color:var(--muted)}
+    .email-button{
+      width:100%;
+      margin-top:25px;padding:15px 17px;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      color:var(--text);
+      background:var(--surface);
+      cursor:pointer;
+      transition:.3s;
+    }
+    .email-button:hover{border-color:var(--emerald);transform:translateY(-2px)}
+    .contact-socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+    form{display:grid;gap:14px}
+    .field{position:relative}
+    .field input,.field textarea{
+      width:100%;
+      padding:20px 15px 9px;
+      border:1px solid var(--line);
+      border-radius:13px;
+      outline:0;
+      color:var(--text);
+      background:var(--surface);
+    }
+    .field textarea{min-height:120px;resize:vertical}
+    .field label{
+      position:absolute;top:15px;left:15px;
+      color:var(--quiet);
+      pointer-events:none;
+      transition:.22s;
+    }
+    .field input:focus,.field textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+    .field input:focus+label,.field textarea:focus+label,
+    .field input:not(:placeholder-shown)+label,.field textarea:not(:placeholder-shown)+label{
+      top:6px;color:var(--emerald);font-size:.61rem;letter-spacing:.08em;text-transform:uppercase
+    }
+    .form-note{margin:0;color:var(--quiet);font:400 .65rem var(--mono)}
+    footer{
+      margin-top:64px;padding:28px 0;
+      display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      color:var(--quiet);font-size:.72rem;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;bottom:24px;
+      z-index:200;
+      padding:12px 17px;
+      border:1px solid var(--line-strong);
+      border-radius:12px;
+      background:var(--surface-solid);
+      box-shadow:var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transform:translate(-50%,20px);
+      transition:.35s var(--ease);
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .reveal{
+      opacity:0;
+      transform:translateY(25px) scale(.992);
+      transition:opacity .75s var(--ease),transform .75s var(--ease);
+      transition-delay:var(--delay,0ms);
+    }
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:1000px){
+      .nav-links{display:none}
+      .menu-button{display:grid}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:490px}
+      .profile-grid{grid-template-columns:1fr}
+      .project-grid,.contact-grid{grid-template-columns:1fr}
+      .credential-grid{grid-template-columns:1fr 1fr}
+      .experience-card{grid-template-columns:180px 1fr}
+      .section-head{align-items:flex-start;flex-direction:column}
+    }
+
+    @media(max-width:760px){
+      .availability{display:none}
+      .evidence-shell{grid-template-columns:1fr;min-height:0}
+      .evidence-nav{border-right:0;border-bottom:1px solid var(--line)}
+      .evidence-tabs{display:flex;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+      .evidence-tab{width:auto;min-width:max-content;gap:16px}
+      .evidence-kpis{grid-template-columns:1fr}
+    }
+
+    @media(max-width:650px){
+      .container{width:min(var(--max),calc(100% - 28px))}
+      .section{padding:68px 0}
+      .section-head{gap:12px;margin-bottom:30px}
+      .eyebrow{margin-bottom:13px}
+      h1{font-size:clamp(2.75rem,13.7vw,4.45rem)}
+      h2{font-size:clamp(2rem,10vw,3rem)}
+      .brand-word{display:none}
+      .nav{top:10px;width:calc(100% - 20px);min-height:56px;padding:6px 7px 6px 10px}
+      .brand-mark{width:36px;height:36px}
+      .hero{min-height:auto;padding:105px 0 44px}
+      .hero-grid{gap:30px}
+      .hero-kicker{margin-bottom:18px}
+      .hero-copy .lead{margin-bottom:23px}
+      .hero-actions .button{width:100%}
+      .hero-socials{margin-top:12px}
+      .hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+      .hero-proof div{padding:0 8px 0 0;border-right:1px solid var(--line)}
+      .hero-proof b{font-size:1.02rem}
+      .hero-proof span{font-size:.57rem;line-height:1.35}
+      .hero-visual{min-height:365px}
+      .terminal{left:4%;right:4%;bottom:4%}
+      .terminal-body{padding:13px;font-size:.59rem;line-height:1.75}
+      .terminal-bar{height:34px}
+      .profile-card,.metrics-card,.contact-copy,.contact-form{padding:21px}
+      .profile-card h3{margin-top:17px}
+      .value-strip{grid-template-columns:1fr;margin-top:21px}
+      .value{padding:14px}
+      .metrics-grid{gap:9px}
+      .metric{padding:14px 12px}
+      .evidence-nav,.evidence-main{padding:20px}
+      .evidence-panel h3{font-size:1.6rem}
+      .experience-card{grid-template-columns:1fr;gap:13px;padding:21px}
+      .project-grid{gap:15px}
+      .project-preview{height:190px}
+      .visual-bars{inset:48px 40px 38px}
+      .project-body{padding:20px}
+      .publication{grid-template-columns:36px 1fr;padding:19px;gap:13px}
+      .publication a{grid-column:2}
+      .credential-grid{grid-template-columns:1fr}
+      .credential{padding:21px}
+      .timeline-item{padding-left:45px}
+      .timeline::before{left:10px}
+      .timeline-dot{left:2px}
+      .timeline-card{padding:20px}
+      .timeline-top{display:grid;gap:8px}
+      footer{margin-top:45px;padding:22px 0}
+    }
+
+    @media(max-width:390px){
+      .container{width:calc(100% - 22px)}
+      .section{padding:58px 0}
+      .pill{font-size:.62rem}
+      .social-link{padding:8px 10px;font-size:.72rem}
+      .hero-visual{min-height:340px}
+      .terminal-body{font-size:.55rem}
+      .metrics-grid{grid-template-columns:1fr}
+      .project-preview{height:175px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+      }
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="#home" aria-label="Tansiv Jubayer, home">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Tansiv Jubayer monogram">
+        <defs>
+          <linearGradient id="brandGradient" x1="4" y1="4" x2="44" y2="44">
+            <stop stop-color="#7477FF"/>
+            <stop offset="1" stop-color="#18C992"/>
+          </linearGradient>
+        </defs>
+        <path d="M9 6h24c5 0 9 4 9 9v18c0 5-4 9-9 9H15c-5 0-9-4-9-9V9l3-3Z" fill="url(#brandGradient)"/>
+        <path d="M14 15h20M24 15v18M34 15v10c0 5-3 8-8 8" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="14" cy="15" r="2.4" fill="white"/>
+        <circle cx="24" cy="33" r="2.4" fill="white"/>
+        <circle cx="34" cy="15" r="2.4" fill="white"/>
+      </svg>
+      <span class="brand-word">
+        Tansiv Jubayer
+        <small>Data · ML · Automation</small>
+      </span>
+    </a>
 
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#top">Tansiv Jubayer</a>
-    <nav aria-label="Primary">
-      <a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
-    </nav>
-    <button class="ghost" id="open-palette" type="button" aria-haspopup="dialog">Search <kbd>Ctrl K</kbd></button>
-  </div>
-</header>
+    <div class="nav-links">
+      <a href="#profile">Profile</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Research</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
 
-<main id="main">
-<section class="hero wrap" id="top">
-  <div class="hero-text">
-    <h1>I turn messy data into forecasts and models people can trust.</h1>
-    <p class="lede">I'm a data analyst and machine learning engineer in Dhaka with a data engineering focus. I build pipelines, predictive models and analytical workflows in Python and SQL. I'm open to data analyst, data engineer, applied ML and AI automation roles, and to research collaboration.</p>
-    <p class="proof">Four co-authored publications. A hybrid LSTM–XGBoost forecast with 15% lower RMSE. 99K+ retail transactions analysed.</p>
-    <p class="cta"><a class="btn" href="mailto:jtansiv@gmail.com">Email me</a><a class="link" href="assets/Tansiv_Jubayer_CV.pdf">Download CV (PDF)</a></p>
-  </div>
-  <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <svg class="orb o1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 7"/><circle cx="50" cy="10" r="5" fill="currentColor"/></svg>
-  <svg class="orb o2" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6v48M6 30h48" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
-  <div class="hero-art">
-  <figure class="me" data-tilt><img src="assets/my_photo.jpg" alt="Portrait of Tansiv Jubayer" width="440" height="550" fetchpriority="high"></figure>
-  <figure class="chart" data-tilt>
-    <svg viewBox="0 0 480 300" role="img" aria-labelledby="ct cd">
-      <title id="ct">Illustrative forecast chart</title>
-      <desc id="cd">A line of observed values rises with seasonal swings, then continues as a forecast with a widening uncertainty band.</desc>
-      <path class="axis" d="M20 20V260H460"/>
-      <line class="split" x1="290" y1="20" x2="290" y2="260"/>
-      <polygon class="band" points="290,105 320,104 350,70 380,80 410,46 440,56 440,120 410,104 380,130 350,110 320,136"/>
-      <path class="obs" pathLength="1" d="M20 210L50 190L80 200L110 165L140 175L170 140L200 155L230 120L260 135L290 105"/>
-      <path class="fc" pathLength="1" d="M290 105L320 120L350 90L380 105L410 75L440 88"/>
-      <text x="26" y="282">observed</text>
-      <text x="296" y="282" class="a">forecast</text>
-    </svg>
-    <figcaption>Illustration with synthetic data, not a published result. Replace it with a figure from your own paper.</figcaption>
-  </figure>
-  </div>
-</section>
+    <div class="nav-actions">
+      <div class="availability">
+        <i class="status-dot" aria-hidden="true"></i>
+        <span>Open to opportunities</span>
+      </div>
 
-<section class="stats wrap" aria-label="Highlights"><dl>
-  <div><dt>Co-authored publications</dt><dd><b data-count="4">4</b></dd></div>
-  <div><dt>Retail transactions analysed</dt><dd><b data-count="99">99</b>K+</dd></div>
-  <div><dt>Lower forecasting RMSE, as reported</dt><dd><b data-count="15">15</b>%</dd></div>
-  <div><dt>Sugarcane disease detection accuracy, as reported</dt><dd><b data-count="92">92</b>%</dd></div>
-</dl></section>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light mode" title="Change colour mode">
+        <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+        </svg>
+        <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.7A9 9 0 1 1 11.3 3 7 7 0 0 0 21 12.7Z"/>
+        </svg>
+      </button>
 
-<section class="sec wrap" id="work" aria-labelledby="h-work">
-  <h2 id="h-work">Selected work</h2>
-  <div class="body">
-    <details class="proj" open>
-      <summary><h3>Retail transactions analysis</h3><span class="m">99K+ transactions</span></summary>
-      <div class="pb"><div class="thumb" role="img" aria-label="Bar chart illustration. Replace with a project screenshot or GIF."><svg viewBox="0 0 320 120" preserveAspectRatio="none"><g><rect x="18" y="70" width="30" height="40"/><rect x="62" y="50" width="30" height="60"/><rect x="106" y="62" width="30" height="48"/><rect x="150" y="30" width="30" height="80"/><rect x="194" y="44" width="30" height="66"/><rect x="238" y="18" width="30" height="92"/><rect x="282" y="36" width="24" height="74"/></g></svg></div><!-- Swap .thumb for <img src="assets/project.png" alt="..."> or a GIF --><p>Cleaned, modelled and explored 99K+ retail transactions, then reported the findings in Power BI.</p><ul class="tags"><li>Python</li><li>SQL</li><li>Power BI</li></ul></div>
-    </details>
-    <details class="proj" open>
-      <summary><h3>Green energy demand forecasting</h3><span class="m">15% lower RMSE</span></summary>
-      <div class="pb"><div class="thumb" role="img" aria-label="Line chart illustration. Replace with a project screenshot or GIF."><svg viewBox="0 0 320 120" preserveAspectRatio="none"><path class="ar" d="M10 100L60 80L110 90L160 55L210 65L260 30L310 20V120H10Z"/><path class="ln" pathLength="1" d="M10 100L60 80L110 90L160 55L210 65L260 30L310 20"/></svg></div><p>Hybrid LSTM–XGBoost forecasting for Bangladesh's divisions, with engineered features and an optimised ETL pipeline. The RMSE figure is as reported in the IEEE COMPAS 2025 paper.</p><ul class="tags"><li>Python</li><li>LSTM</li><li>XGBoost</li><li>ETL</li></ul></div>
-    </details>
-    <!-- Copy a <details class="proj" open> block for each remaining project. Keep the text static HTML so search engines can read it. Add Challenge, Approach and Outcome as <p> lines and a GitHub link. -->
-  </div>
-</section>
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
 
-<section class="sec wrap" id="research" aria-labelledby="h-res">
-  <h2 id="h-res">Research</h2>
-  <div class="body">
-    <div class="chips" role="group" aria-label="Filter publications"><button type="button" class="chip on" data-f="" aria-pressed="true">All</button><button type="button" class="chip" data-f="IEEE" aria-pressed="false">IEEE</button><button type="button" class="chip" data-f="Springer" aria-pressed="false">Springer</button></div>
-    <article class="paper"><p class="v">IEEE COMPAS 2025</p><div><h3>Comparative Forecasting of Sustainable and Green Energy Demand Across Bangladesh's Divisions</h3><p>Hybrid LSTM–XGBoost forecasting with engineered features and an optimised ETL pipeline; 15% reported RMSE reduction.</p></div></article>
-    <article class="paper"><p class="v">IEEE QPAIN 2025</p><div><h3>REMP: A Swin Transformer-Powered Approach to Classifying Rare and Endangered Medicinal Plants</h3><p>Transformer-based classification with a reported 10–12% precision improvement over CNN baselines.</p></div></article>
-    <article class="paper"><p class="v">Springer ICIDA 2024</p><div><h3>Detection of Sugarcane Leaf Diseases Using Custom CNN and ResNet50</h3><p>Compared a custom CNN with fine-tuned ResNet50, using transfer learning and image augmentation; 92% reported accuracy.</p></div></article>
-    <article class="paper"><p class="v">Springer ICIDA 2024</p><div><h3>Earthquake Magnitude Prediction: A Survey on Machine Learning Models, Datasets, Techniques, Challenges, and Future Directions</h3><p>Benchmarked six machine-learning models using RMSE and MAE.</p></div></article>
-    <!-- Link each <h3> to its paper: <a href="URL">title</a> -->
-  </div>
-</section>
-
-<section class="sec wrap" id="about" aria-labelledby="h-about">
-  <h2 id="h-about">About</h2>
-  <div class="body about">
-    <div>
-      <p>I'm a Computer Science and Engineering graduate from East West University, specialising in data science and machine learning. My work spans data analysis, predictive modelling, computer vision, time-series forecasting and software development.</p>
-      <p>I like turning messy data and complex ideas into clear insights and usable systems, and I'm building skills in AI automation and workflow design so the results stay maintainable and measurable.</p>
-      <dl class="time">
-        <dt>2026</dt><dd><strong>Data & Machine Learning Intern</strong>, Krabe Bangladesh Limited, Dhaka</dd>
-        <dt>2025</dt><dd><strong>BSc in Computer Science & Engineering</strong>, East West University</dd>
-        <dt>Now</dt><dd><strong>AI Automation Engineering</strong>, Creative IT Institute (in progress)</dd>
-      </dl>
-      <p class="certs">Certificates: <a href="https://drive.google.com/file/d/11fP1mPvLBAXlr3eKy1H2Z5L882gc1UUb/view?usp=sharing">Data Analytics Job Ready Program (2026)</a>, <a href="https://drive.google.com/file/d/1f6-kuCbqQ7bJHp-lymBsmbpD1llY-iov/view?usp=sharing">NLP & Text Mining (2025)</a>, <a href="https://drive.google.com/file/d/11RS4Ok9WdA61_skG5t_y7-Q-gaa3CK7N/view?usp=drive_link">Project Management 101 (2026)</a>.</p>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-links">
+      <a href="#profile">Profile</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Research</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
-</section>
 
-<section class="sec wrap" id="toolkit" aria-labelledby="h-tool">
-  <h2 id="h-tool">Toolkit</h2>
-  <div class="body">
-    <dl class="kit">
-      <div><dt>Analysis and reporting</dt><dd>Python, SQL, Power BI</dd></div>
-      <div><dt>Machine learning</dt><dd>Scikit-learn, TensorFlow, PyTorch</dd></div>
-      <div><dt>Automation</dt><dd>Python, n8n, APIs</dd></div>
-      <div><dt>Software</dt><dd>JavaScript, React, SQL</dd></div>
-    </dl>
-  </div>
-</section>
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-kicker">
+            <span class="pill green">Dhaka, Bangladesh</span>
+            <span class="pill indigo">Available for data & AI roles</span>
+          </div>
 
-<section class="sec wrap" id="contact" aria-labelledby="h-contact">
-  <h2 id="h-contact">Contact</h2>
-  <div class="body contact">
-    <div>
-      <p>Email is the quickest way to reach me. I'm open to full-time roles, research collaboration and scoped projects.</p>
-      <p class="big"><a href="mailto:jtansiv@gmail.com">jtansiv@gmail.com</a></p>
-      <p><a href="https://www.linkedin.com/in/tansiv-jubayer/">LinkedIn</a> &nbsp; <a href="https://github.com/Tansiv">GitHub</a></p>
-    </div>
-    <form id="mail-form">
-      <label for="f-name">Your name</label><input id="f-name" required autocomplete="name">
-      <label for="f-email">Email address</label><input id="f-email" type="email" required autocomplete="email">
-      <label for="f-topic">Topic</label>
-      <select id="f-topic"><option>Data analytics</option><option>Machine learning / AI</option><option>Research collaboration</option><option>Automation</option><option>Something else</option></select>
-      <label for="f-msg">Message</label><textarea id="f-msg" rows="4" required></textarea>
-      <button class="btn" type="submit">Open in my email app</button>
-      <p class="note">There's no server behind this form. It opens a prepared message in your email app.</p>
-    </form>
-  </div>
-</section>
-</main>
+          <h1>
+            Building evidence from
+            <span class="role-wrap">
+              <span class="role-keeper" aria-hidden="true">predictive models.</span>
+              <span id="role">complex data.</span><span class="caret"></span>
+            </span>
+          </h1>
 
-<footer class="wrap foot"><span>© Tansiv Jubayer</span><span class="coord">Dhaka, 23°45′N 90°25′E</span><a href="#top">Back to top</a></footer>
+          <p class="lead">
+            I’m Tansiv Jubayer, a data analyst and machine learning professional who turns research, operational data and intelligent automation into clear decisions and dependable systems.
+          </p>
 
-<a class="btn fab" href="mailto:jtansiv@gmail.com">Email me</a>
+          <div class="hero-actions">
+            <a class="button primary magnetic" href="#projects">
+              View selected work
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a class="button secondary magnetic" href="#contact">Start a conversation</a>
+          </div>
 
-<dialog id="palette" aria-label="Search the portfolio">
-  <input id="pq" type="search" placeholder="Go to a section or link" aria-label="Search sections and links" autocomplete="off">
-  <ul id="pl" role="listbox"></ul>
-</dialog>
-<script src="script.js" defer></script>
+          <div class="hero-socials">
+            <a class="social-link magnetic" href="https://www.linkedin.com/in/tansiv-jubayer/" target="_blank" rel="noopener noreferrer" aria-label="Tansiv Jubayer on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.33 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.11 20.45H3.55V9h3.56v11.45Z"/>
+              </svg>
+              LinkedIn
+            </a>
+
+            <a class="social-link magnetic" href="https://github.com/Tansiv" target="_blank" rel="noopener noreferrer" aria-label="Tansiv Jubayer on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .7A11.5 11.5 0 0 0 8.37 23.1c.58.1.79-.25.79-.56v-2.02c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.04c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+              </svg>
+              GitHub
+            </a>
+
+            <a class="social-link magnetic" href="mailto:jtansiv@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+              Email
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <div><b>4</b><span>IEEE & Springer publications</span></div>
+            <div><b>15%</b><span>lower forecasting error</span></div>
+            <div><b>92%</b><span>image classification accuracy</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay:100ms">
+          <canvas id="network" aria-label="Interactive machine learning network visual"></canvas>
+
+          <div class="terminal glass spotlight">
+            <div class="terminal-bar">
+              <i></i><i></i><i></i>
+              <span>tansiv@portfolio ~ profile.py</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="green">class</span> <span class="indigo">TansivJubayer</span>:</div>
+              <div>&nbsp;&nbsp;focus = [<span class="green">"Analytics"</span>, <span class="green">"ML"</span>, <span class="green">"Automation"</span>]</div>
+              <div>&nbsp;&nbsp;research = <span class="indigo">4</span> <span class="muted"># IEEE + Springer</span></div>
+              <div>&nbsp;&nbsp;strength = <span class="green">"end-to-end problem solving"</span></div>
+              <div>&nbsp;&nbsp;status = <span class="green">"open_to_opportunities"</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">01 · Profile</div>
+            <h2>Research discipline.<br><span class="gradient">Builder’s mindset.</span></h2>
+          </div>
+          <p class="lead">
+            I connect technical analysis with practical delivery, from forecasting and computer vision to dashboards, APIs and automated workflows.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <article class="profile-card glass spotlight reveal">
+            <span class="eyebrow" style="margin-bottom:0">What I bring</span>
+            <h3>I turn difficult datasets into systems people can understand, trust and act on.</h3>
+            <p>
+              My work combines predictive modelling, deep learning, data analytics and software development. I care about clear assumptions, measurable evaluation and outputs that are useful beyond a notebook.
+            </p>
+
+            <div class="value-strip">
+              <div class="value">
+                <strong>MODEL</strong>
+                <span>Forecasting, classification and comparative machine learning.</span>
+              </div>
+              <div class="value">
+                <strong>EXPLAIN</strong>
+                <span>Readable dashboards, research writing and evidence-led recommendations.</span>
+              </div>
+              <div class="value">
+                <strong>BUILD</strong>
+                <span>Data products, full-stack tools and automated business workflows.</span>
+              </div>
+            </div>
+
+            <div class="profile-links">
+              <a class="social-link" href="https://www.linkedin.com/in/tansiv-jubayer/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.33 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.11 20.45H3.55V9h3.56v11.45Z"/>
+                </svg>
+                View LinkedIn
+              </a>
+              <a class="social-link" href="https://github.com/Tansiv" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .7A11.5 11.5 0 0 0 8.37 23.1c.58.1.79-.25.79-.56v-2.02c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.3-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.04c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+                </svg>
+                Explore GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="metrics-card glass spotlight reveal" style="--delay:100ms">
+            <span class="eyebrow" style="margin-bottom:0">Live profile</span>
+            <div class="location">
+              <div>
+                <div id="localTime">00:00:00</div>
+                <span>Local time · Dhaka</span>
+              </div>
+              <span class="pill green">GMT+6</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric"><b>2+</b><span>years in research & projects</span></div>
+              <div class="metric"><b>4</b><span>published studies</span></div>
+              <div class="metric"><b>10K+</b><span>forecasting records</span></div>
+              <div class="metric"><b>5K+</b><span>research images</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">02 · Recruiter evidence console</div>
+            <h2>Proof, not just<br><span class="gradient">skill labels.</span></h2>
+          </div>
+          <p class="lead">
+            A quick, interactive view of the evidence behind my strongest capabilities.
+          </p>
+        </div>
+
+        <div class="evidence-shell glass spotlight reveal">
+          <aside class="evidence-nav">
+            <h3>Capability map</h3>
+            <p>Select an area to see related outcomes, scale and source work.</p>
+
+            <div class="evidence-tabs" role="tablist" aria-label="Evidence categories">
+              <button class="evidence-tab active" data-evidence="forecasting" role="tab" aria-selected="true">
+                Forecasting <span>01</span>
+              </button>
+              <button class="evidence-tab" data-evidence="vision" role="tab" aria-selected="false">
+                Computer vision <span>02</span>
+              </button>
+              <button class="evidence-tab" data-evidence="analytics" role="tab" aria-selected="false">
+                Analytics <span>03</span>
+              </button>
+              <button class="evidence-tab" data-evidence="engineering" role="tab" aria-selected="false">
+                Engineering <span>04</span>
+              </button>
+            </div>
+          </aside>
+
+          <div class="evidence-main">
+            <article class="evidence-panel active" id="forecasting">
+              <span class="pill green">Time-series machine learning</span>
+              <h3>Energy-demand forecasting across Bangladesh</h3>
+              <p>
+                Developed an end-to-end LSTM-XGBoost workflow with engineered temporal features and a structured ETL process.
+              </p>
+              <div class="evidence-kpis">
+                <div class="evidence-kpi"><b>10K+</b><span>records analysed</span></div>
+                <div class="evidence-kpi"><b>15%</b><span>reduction in forecasting error</span></div>
+                <div class="evidence-kpi"><b>8</b><span>divisions covered by the research</span></div>
+              </div>
+              <ul class="proof-list">
+                <li>Compared model performance using RMSE.</li>
+                <li>Connected data preparation, feature engineering and model evaluation.</li>
+                <li>Published through IEEE COMPAS 2025.</li>
+              </ul>
+              <div class="panel-actions">
+                <a class="button primary small" href="https://ieeexplore.ieee.org/abstract/document/11381781" target="_blank" rel="noopener noreferrer">Read publication ↗</a>
+                <a class="button secondary small" href="#projects">See related projects</a>
+              </div>
+            </article>
+
+            <article class="evidence-panel" id="vision">
+              <span class="pill indigo">Deep learning & image classification</span>
+              <h3>Agricultural and medicinal-plant vision models</h3>
+              <p>
+                Applied transfer learning, augmentation and transformer architectures to visually complex agricultural datasets.
+              </p>
+              <div class="evidence-kpis">
+                <div class="evidence-kpi"><b>5K+</b><span>agricultural images</span></div>
+                <div class="evidence-kpi"><b>92%</b><span>leaf-disease classification accuracy</span></div>
+                <div class="evidence-kpi"><b>10–12%</b><span>precision gain over CNN baselines</span></div>
+              </div>
+              <ul class="proof-list">
+                <li>Compared a custom CNN with fine-tuned ResNet50.</li>
+                <li>Used Swin Transformer attention for rare plant classification.</li>
+                <li>Published through Springer and IEEE proceedings.</li>
+              </ul>
+              <div class="panel-actions">
+                <a class="button primary small" href="https://link.springer.com/chapter/10.1007/978-981-96-6303-3_20" target="_blank" rel="noopener noreferrer">ResNet50 paper ↗</a>
+                <a class="button secondary small" href="https://ieeexplore.ieee.org/abstract/document/11171802" target="_blank" rel="noopener noreferrer">Swin paper ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-panel" id="analytics">
+              <span class="pill green">Behavioural & retail analytics</span>
+              <h3>Segmentation and exploratory analysis at useful scale</h3>
+              <p>
+                Converted customer and transaction records into interpretable clusters and measurable commercial relationships.
+              </p>
+              <div class="evidence-kpis">
+                <div class="evidence-kpi"><b>5,878</b><span>customers segmented</span></div>
+                <div class="evidence-kpi"><b>99,457</b><span>retail transactions analysed</span></div>
+                <div class="evidence-kpi"><b>0.962</b><span>price-to-sales correlation</span></div>
+              </div>
+              <ul class="proof-list">
+                <li>Used RFM and K-Means to define behavioural groups.</li>
+                <li>Evaluated clustering with a silhouette score of 0.4187.</li>
+                <li>Produced Power BI reporting with DAX and Power Query.</li>
+              </ul>
+              <div class="panel-actions">
+                <a class="button primary small" href="https://github.com/Tansiv/OIBSIP/tree/main/DataAnalytics-L1-CustomerSegmentation" target="_blank" rel="noopener noreferrer">Segmentation repo ↗</a>
+                <a class="button secondary small" href="https://github.com/Tansiv/OIBSIP/tree/main/DataAnalytics-L1-EDARetailSales" target="_blank" rel="noopener noreferrer">Retail analysis ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-panel" id="engineering">
+              <span class="pill indigo">Software & automation</span>
+              <h3>Data work supported by practical engineering</h3>
+              <p>
+                Built full-stack applications, role-based access controls and business workflows alongside data and ML projects.
+              </p>
+              <div class="evidence-kpis">
+                <div class="evidence-kpi"><b>REST</b><span>API-based task application</span></div>
+                <div class="evidence-kpi"><b>RBAC</b><span>authentication and authorisation</span></div>
+                <div class="evidence-kpi"><b>n8n</b><span>AI workflow automation training</span></div>
+              </div>
+              <ul class="proof-list">
+                <li>React, Node.js, Express and PostgreSQL application delivery.</li>
+                <li>PHP and MySQL role-based access-control implementation.</li>
+                <li>AI API, webhook, RAG and agent workflow training.</li>
+              </ul>
+              <div class="panel-actions">
+                <a class="button primary small" href="https://task-manager-ocvpl4ml8-tansiv-jubayer-s-projects.vercel.app" target="_blank" rel="noopener noreferrer">Open task manager ↗</a>
+                <a class="button secondary small" href="https://github.com/Tansiv/rbac_project" target="_blank" rel="noopener noreferrer">RBAC repository ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">03 · Industry experience</div>
+            <h2>Data applied in<br><span class="gradient">operational settings.</span></h2>
+          </div>
+          <p class="lead">
+            Work across manufacturing data, sales forecasting, KPI reporting and AI-assisted process improvement.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-card glass spotlight reveal">
+            <div class="experience-meta">
+              <span class="date">APR 2026 — SEP 2026</span>
+              <span class="company">Trust Lifts & Escalator<br>Dhaka, Bangladesh</span>
+            </div>
+            <div class="experience-copy">
+              <h3>Executive, AI & Data Solutions</h3>
+              <p>Analysed commercial and operational data to support revenue planning, sales visibility and workflow improvement.</p>
+              <ul class="result-list">
+                <li>Analysed sales data and produced revenue forecasts for business planning.</li>
+                <li>Monitored lift performance, customer interactions, sales activity and order status.</li>
+                <li>Applied AI tools and automation to produce actionable business insights.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="experience-card glass spotlight reveal" style="--delay:90ms">
+            <div class="experience-meta">
+              <span class="date">JAN 2026 — MAR 2026</span>
+              <span class="company">Krabe Bangladesh Limited<br>Dhaka, Bangladesh</span>
+            </div>
+            <div class="experience-copy">
+              <h3>Data & Machine Learning Intern</h3>
+              <p>Supported production, quality-control, inventory and operational analysis in a manufacturing environment.</p>
+              <ul class="result-list">
+                <li>Collected and analysed production, quality-control, inventory and operational records.</li>
+                <li>Prepared KPI reports and dashboards to expose trends and performance.</li>
+                <li>Contributed predictive analysis to evidence-based operational decisions.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">04 · Selected work</div>
+            <h2>Projects with<br><span class="gradient">specific outcomes.</span></h2>
+          </div>
+          <p class="lead">
+            Research and software spanning forecasting, computer vision, customer analytics and full-stack development.
+          </p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="research">Research</button>
+          <button class="filter" type="button" data-filter="analytics">Analytics</button>
+          <button class="filter" type="button" data-filter="software">Software</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project glass spotlight reveal" data-category="research analytics">
+            <div class="project-preview">
+              <div class="visual-bars">
+                <i style="height:38%"></i><i style="height:54%"></i><i style="height:47%"></i><i style="height:70%"></i>
+                <i style="height:62%"></i><i style="height:89%"></i><i style="height:78%"></i><i style="height:96%"></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="pill green">Time-Series ML</span><span class="mono" style="color:var(--quiet);font-size:.67rem">01 / 06</span></div>
+              <h3>Energy Demand Forecasting</h3>
+              <p>Built an LSTM-XGBoost forecasting pipeline using more than 10,000 records.</p>
+              <div class="project-result"><b>Reduced forecasting error by 15%</b> through temporal feature engineering and an optimised ETL process.</div>
+              <div class="tags"><span class="pill">LSTM</span><span class="pill">XGBoost</span><span class="pill">ETL</span></div>
+              <div class="project-links">
+                <a class="button primary small" href="https://ieeexplore.ieee.org/abstract/document/11381781" target="_blank" rel="noopener noreferrer">Publication ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass spotlight reveal" data-category="research" style="--delay:70ms">
+            <div class="project-preview">
+              <div class="visual-bars">
+                <i style="height:25%"></i><i style="height:34%"></i><i style="height:46%"></i><i style="height:57%"></i>
+                <i style="height:69%"></i><i style="height:77%"></i><i style="height:86%"></i><i style="height:92%"></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="pill indigo">Computer Vision</span><span class="mono" style="color:var(--quiet);font-size:.67rem">02 / 06</span></div>
+              <h3>Crop Leaf Disease Detection</h3>
+              <p>Trained a ResNet50 classifier on more than 5,000 agricultural images.</p>
+              <div class="project-result"><b>Achieved 92% accuracy</b> and improved robustness by 30% through augmentation and tuning.</div>
+              <div class="tags"><span class="pill">ResNet50</span><span class="pill">CNN</span><span class="pill">Transfer Learning</span></div>
+              <div class="project-links">
+                <a class="button primary small" href="https://link.springer.com/chapter/10.1007/978-981-96-6303-3_20" target="_blank" rel="noopener noreferrer">Publication ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass spotlight reveal" data-category="research">
+            <div class="project-preview">
+              <div class="visual-bars">
+                <i style="height:42%"></i><i style="height:50%"></i><i style="height:59%"></i><i style="height:67%"></i>
+                <i style="height:74%"></i><i style="height:80%"></i><i style="height:90%"></i><i style="height:98%"></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="pill indigo">Transformer Vision</span><span class="mono" style="color:var(--quiet);font-size:.67rem">03 / 06</span></div>
+              <h3>Rare Medicinal Plant Classification</h3>
+              <p>Implemented a Swin Transformer model for high-resolution plant classification.</p>
+              <div class="project-result"><b>Improved precision by 10–12%</b> over CNN baselines using attention mechanisms.</div>
+              <div class="tags"><span class="pill">Swin Transformer</span><span class="pill">PyTorch</span><span class="pill">Attention</span></div>
+              <div class="project-links">
+                <a class="button primary small" href="https://ieeexplore.ieee.org/abstract/document/11171802" target="_blank" rel="noopener noreferrer">Publication ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass spotlight reveal" data-category="analytics" style="--delay:70ms">
+            <div class="project-preview">
+              <div class="visual-bars">
+                <i style="height:30%"></i><i style="height:61%"></i><i style="height:44%"></i><i style="height:82%"></i>
+                <i style="height:57%"></i><i style="height:72%"></i><i style="height:49%"></i><i style="height:90%"></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="pill green">Customer Analytics</span><span class="mono" style="color:var(--quiet);font-size:.67rem">04 / 06</span></div>
+              <h3>Customer Segmentation</h3>
+              <p>Segmented 5,878 customers using RFM analysis and K-Means clustering.</p>
+              <div class="project-result"><b>K = 2 with silhouette 0.4187</b>, producing interpretable behavioural groups.</div>
+              <div class="tags"><span class="pill">Python</span><span class="pill">RFM</span><span class="pill">K-Means</span></div>
+              <div class="project-links">
+                <a class="button primary small" href="https://github.com/Tansiv/OIBSIP/tree/main/DataAnalytics-L1-CustomerSegmentation" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass spotlight reveal" data-category="analytics">
+            <div class="project-preview">
+              <div class="visual-bars">
+                <i style="height:22%"></i><i style="height:35%"></i><i style="height:40%"></i><i style="height:51%"></i>
+                <i style="height:63%"></i><i style="height:75%"></i><i style="height:84%"></i><i style="height:96%"></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="pill green">Exploratory Analysis</span><span class="mono" style="color:var(--quiet);font-size:.67rem">05 / 06</span></div>
+              <h3>Retail Sales EDA</h3>
+              <p>Analysed 99,457 transactions across ten Istanbul shopping malls.</p>
+              <div class="project-result"><b>Identified price as the primary sales driver</b>, with a reported correlation of r = 0.962.</div>
+              <div class="tags"><span class="pill">Pandas</span><span class="pill">EDA</span><span class="pill">Correlation</span></div>
+              <div class="project-links">
+                <a class="button primary small" href="https://github.com/Tansiv/OIBSIP/tree/main/DataAnalytics-L1-EDARetailSales" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass spotlight reveal" data-category="software" style="--delay:70ms">
+            <div class="project-preview">
+              <div class="visual-bars">
+                <i style="height:70%"></i><i style="height:45%"></i><i style="height:83%"></i><i style="height:64%"></i>
+                <i style="height:91%"></i><i style="height:56%"></i><i style="height:76%"></i><i style="height:49%"></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="pill indigo">Full-Stack</span><span class="mono" style="color:var(--quiet);font-size:.67rem">06 / 06</span></div>
+              <h3>Full-Stack Task Manager</h3>
+              <p>Developed a task-management application with a REST API and PostgreSQL data layer.</p>
+              <div class="project-result"><b>Delivered a complete client-server workflow</b> for task creation, updates and storage.</div>
+              <div class="tags"><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">PostgreSQL</span></div>
+              <div class="project-links">
+                <a class="button primary small" href="https://task-manager-ocvpl4ml8-tansiv-jubayer-s-projects.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                <a class="button secondary small" href="https://github.com/Tansiv" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">05 · Publications</div>
+            <h2>Peer-reviewed<br><span class="gradient">machine learning research.</span></h2>
+          </div>
+          <p class="lead">Four co-authored studies published through IEEE and Springer proceedings.</p>
+        </div>
+
+        <div class="publication-list">
+          <article class="publication glass spotlight reveal">
+            <span class="publication-number">01</span>
+            <div>
+              <h3>Comparative Forecasting of Sustainable and Green Energy Demand Across Bangladesh’s Divisions</h3>
+              <p>Hybrid LSTM-XGBoost forecasting · IEEE COMPAS 2025</p>
+            </div>
+            <a href="https://ieeexplore.ieee.org/abstract/document/11381781" target="_blank" rel="noopener noreferrer">IEEE ↗</a>
+          </article>
+
+          <article class="publication glass spotlight reveal" style="--delay:60ms">
+            <span class="publication-number">02</span>
+            <div>
+              <h3>Detection of Sugarcane Leaf Diseases Using Custom CNN and ResNet50</h3>
+              <p>Transfer learning and image augmentation · Springer</p>
+            </div>
+            <a href="https://link.springer.com/chapter/10.1007/978-981-96-6303-3_20" target="_blank" rel="noopener noreferrer">Springer ↗</a>
+          </article>
+
+          <article class="publication glass spotlight reveal" style="--delay:120ms">
+            <span class="publication-number">03</span>
+            <div>
+              <h3>REMP: A Swin Transformer-Powered Approach to Classifying Rare and Endangered Medicinal Plants</h3>
+              <p>Transformer-based plant classification · IEEE QPAIN</p>
+            </div>
+            <a href="https://ieeexplore.ieee.org/abstract/document/11171802" target="_blank" rel="noopener noreferrer">IEEE ↗</a>
+          </article>
+
+          <article class="publication glass spotlight reveal" style="--delay:180ms">
+            <span class="publication-number">04</span>
+            <div>
+              <h3>Earthquake Magnitude Prediction: Models, Datasets, Techniques, Challenges and Future Directions</h3>
+              <p>Comparative survey and model evaluation · Springer</p>
+            </div>
+            <a href="https://link.springer.com/chapter/10.1007/978-981-96-6303-3_42" target="_blank" rel="noopener noreferrer">Springer ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">06 · Education</div>
+            <h2>Academic and<br><span class="gradient">technical foundation.</span></h2>
+          </div>
+          <p class="lead">Computer science education supported by continuing training in analytics and AI automation.</p>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass spotlight">
+              <div class="timeline-top">
+                <div>
+                  <h3>AI Automation Engineering</h3>
+                  <div class="institution">Creative IT Institute</div>
+                </div>
+                <span class="date">SEP 2026 — PRESENT</span>
+              </div>
+              <p class="timeline-summary">Workflow design, AI API integration, prompt engineering, MCP, RAG and AI agents.</p>
+              <button class="expand" type="button" aria-expanded="false">View focus areas +</button>
+              <div class="details">
+                <div>
+                  <ul>
+                    <li>Workflow design with n8n, Make and Zapier.</li>
+                    <li>Webhook, Google Workspace, Airtable and Supabase integration.</li>
+                    <li>Prompt engineering, retrieval-augmented generation and agent development.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass spotlight">
+              <div class="timeline-top">
+                <div>
+                  <h3>BSc in Computer Science & Engineering</h3>
+                  <div class="institution">East West University</div>
+                </div>
+                <span class="date">2021 — 2025</span>
+              </div>
+              <p class="timeline-summary">Specialisation in Data Science and Machine Learning · CGPA 2.66/4.00.</p>
+              <button class="expand" type="button" aria-expanded="false">View academic details +</button>
+              <div class="details">
+                <div>
+                  <ul>
+                    <li>Thesis: Forecasting Sustainable Energy Consumption and Green Energy Demand in Bangladesh.</li>
+                    <li>Studied machine learning, artificial intelligence, image processing and statistics.</li>
+                    <li>Foundation in algorithms, databases, probability and linear algebra.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass spotlight">
+              <div class="timeline-top">
+                <div>
+                  <h3>Higher Secondary Certificate</h3>
+                  <div class="institution">Ideal College, Dhanmond</div>
+                </div>
+                <span class="date">2020</span>
+              </div>
+              <p class="timeline-summary">Science · GPA 4.50/5.00.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass spotlight">
+              <div class="timeline-top">
+                <div>
+                  <h3>Secondary School Certificate</h3>
+                  <div class="institution">Motijheel Model School and College</div>
+                </div>
+                <span class="date">2018</span>
+              </div>
+              <p class="timeline-summary">Science · GPA 4.50/5.00.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">07 · Credentials</div>
+            <h2>Continued<br><span class="gradient">professional learning.</span></h2>
+          </div>
+        </div>
+
+        <div class="credential-grid">
+          <article class="credential glass spotlight reveal">
+            <span class="issuer">Ostad Ltd. · May 2026</span>
+            <h3>Data Analytics Job Ready Program</h3>
+            <p>Practical training in SQL, Excel, Power BI and end-to-end analysis workflows.</p>
+            <a href="https://drive.google.com/file/d/11fP1mPvLBAXlr3eKy1H2Z5L882gc1UUb/view?usp=sharing" target="_blank" rel="noopener noreferrer">View credential ↗</a>
+          </article>
+
+          <article class="credential glass spotlight reveal" style="--delay:70ms">
+            <span class="issuer">Simplilearn SkillUP · July 2025</span>
+            <h3>Natural Language Processing & Text Mining</h3>
+            <p>Foundational training in natural-language processing and text-analysis techniques.</p>
+            <a href="https://drive.google.com/file/d/1f6-kuCbqQ7bJHp-lymBsmbpD1llY-iov/view?usp=sharing" target="_blank" rel="noopener noreferrer">View credential ↗</a>
+          </article>
+
+          <article class="credential glass spotlight reveal" style="--delay:140ms">
+            <span class="issuer">Simplilearn SkillUP · October 2026</span>
+            <h3>Project Management 101</h3>
+            <p>Training in core project-management concepts and structured delivery practices.</p>
+            <a href="https://drive.google.com/file/d/11RS4Ok9WdA61_skG5t_y7-Q-gaa3CK7N/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View credential ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <article class="contact-copy glass spotlight reveal">
+            <div class="eyebrow">08 · Contact</div>
+            <h2>Need stronger insight from your <span class="gradient">data?</span></h2>
+            <p>
+              I’m open to data analysis, machine learning, research, AI automation and software opportunities in Bangladesh or with remote teams.
+            </p>
+
+            <button class="email-button" id="copyEmail" type="button">
+              <span class="mono">jtansiv@gmail.com</span>
+              <span>Copy email</span>
+            </button>
+
+            <div class="contact-socials">
+              <a class="social-link" href="https://www.linkedin.com/in/tansiv-jubayer/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="social-link" href="https://github.com/Tansiv" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="social-link" href="https://tansiv.github.io/Tansiv_Jubayer_portfolio-website/" target="_blank" rel="noopener noreferrer">Current site ↗</a>
+              <a class="social-link" href="tel:+8801837011572">Call</a>
+            </div>
+          </article>
+
+          <article class="contact-form glass spotlight reveal" style="--delay:90ms">
+            <form id="contactForm">
+              <div class="field">
+                <input id="name" name="name" type="text" placeholder=" " required minlength="2">
+                <label for="name">Your name</label>
+              </div>
+
+              <div class="field">
+                <input id="email" name="email" type="email" placeholder=" " required>
+                <label for="email">Email address</label>
+              </div>
+
+              <div class="field">
+                <textarea id="message" name="message" placeholder=" " required minlength="15"></textarea>
+                <label for="message">Opportunity or project</label>
+              </div>
+
+              <button class="button primary" type="submit">Compose email</button>
+              <p class="form-note">This opens your email application. The page does not store submitted information.</p>
+            </form>
+          </article>
+        </div>
+
+        <footer>
+          <span>© <span id="year"></span> Tansiv Jubayer · Dhaka, Bangladesh</span>
+          <span><a href="#home">Back to top ↑</a> · Data · ML · Automation</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status">Email copied to clipboard.</div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const next = theme === "dark" ? "light" : "dark";
+      themeToggle.setAttribute("aria-label", `Switch to ${next} mode`);
+      themeToggle.title = `Switch to ${next} mode`;
+      themeMeta.content = theme === "dark" ? "#09090B" : "#F5F6FA";
+    }
+
+    applyTheme(root.dataset.theme);
+
+    themeToggle.addEventListener("click", () => {
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(theme);
+      try { localStorage.setItem("tj-theme", theme); } catch {}
+    });
+
+    // Stable-width role animation
+    const roleElement = document.getElementById("role");
+    const roles = ["complex data.", "predictive models.", "business signals.", "research evidence."];
+    let roleIndex = 0;
+    let characterIndex = roles[0].length;
+    let deleting = true;
+
+    function animateRole() {
+      const word = roles[roleIndex];
+      characterIndex += deleting ? -1 : 1;
+      roleElement.textContent = word.slice(0, characterIndex);
+
+      if (!deleting && characterIndex === word.length) {
+        deleting = true;
+        return setTimeout(animateRole, 1350);
+      }
+
+      if (deleting && characterIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+
+      setTimeout(animateRole, deleting ? 40 : 66);
+    }
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!reducedMotion.matches) setTimeout(animateRole, 1250);
+
+    // Interactive network
+    const canvas = document.getElementById("network");
+    const context = canvas.getContext("2d");
+    let nodes = [];
+    let frame;
+    let pointer = {x:0, y:0, active:false};
+
+    function resizeNetwork() {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      nodes = Array.from({length:innerWidth < 650 ? 24 : 35}, () => ({
+        x:Math.random() * rect.width,
+        y:Math.random() * rect.height,
+        vx:(Math.random() - .5) * .22,
+        vy:(Math.random() - .5) * .22
+      }));
+    }
+
+    function networkColours() {
+      const styles = getComputedStyle(root);
+      return {
+        indigo:styles.getPropertyValue("--indigo").trim(),
+        emerald:styles.getPropertyValue("--emerald").trim()
+      };
+    }
+
+    function drawNetwork() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const colours = networkColours();
+      context.clearRect(0, 0, width, height);
+
+      nodes.forEach(node => {
+        node.x += node.vx;
+        node.y += node.vy;
+
+        if (node.x < 0 || node.x > width) node.vx *= -1;
+        if (node.y < 0 || node.y > height) node.vy *= -1;
+
+        if (pointer.active) {
+          const dx = node.x - pointer.x;
+          const dy = node.y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 125 && distance > 0) {
+            node.x += dx / distance * .24;
+            node.y += dy / distance * .24;
+          }
+        }
+      });
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const distance = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+          if (distance < 112) {
+            context.strokeStyle = root.dataset.theme === "dark"
+              ? `rgba(116,119,255,${(1-distance/112)*.34})`
+              : `rgba(83,87,217,${(1-distance/112)*.25})`;
+            context.beginPath();
+            context.moveTo(nodes[i].x, nodes[i].y);
+            context.lineTo(nodes[j].x, nodes[j].y);
+            context.stroke();
+          }
+        }
+      }
+
+      nodes.forEach((node, index) => {
+        context.fillStyle = index % 4 === 0 ? colours.emerald : colours.indigo;
+        context.globalAlpha = .75;
+        context.beginPath();
+        context.arc(node.x, node.y, index % 5 === 0 ? 2.8 : 1.8, 0, Math.PI * 2);
+        context.fill();
+      });
+
+      context.globalAlpha = 1;
+      frame = requestAnimationFrame(drawNetwork);
+    }
+
+    canvas.addEventListener("pointermove", event => {
+      const rect = canvas.getBoundingClientRect();
+      pointer = {x:event.clientX - rect.left, y:event.clientY - rect.top, active:true};
+    });
+    canvas.addEventListener("pointerleave", () => pointer.active = false);
+
+    resizeNetwork();
+    if (!reducedMotion.matches) drawNetwork();
+
+    addEventListener("resize", () => {
+      cancelAnimationFrame(frame);
+      resizeNetwork();
+      if (!reducedMotion.matches) drawNetwork();
+    });
+
+    // Mobile menu
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      mobileMenu.setAttribute("aria-hidden", String(!open));
+    }
+
+    menuButton.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("open")));
+    document.querySelectorAll(".mobile-links a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+    addEventListener("keydown", event => {
+      if (event.key === "Escape") setMenu(false);
+    });
+
+    // Reveal animation
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.1});
+
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    // Active navigation
+    const navigationLinks = [...document.querySelectorAll(".nav-links a")];
+    const observedSections = [...document.querySelectorAll("main section[id]")];
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navigationLinks.forEach(link => {
+            link.classList.toggle("active", link.hash === "#" + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin:"-34% 0px -56%"});
+
+    observedSections.forEach(section => sectionObserver.observe(section));
+
+    // Spotlight tracking
+    document.querySelectorAll(".spotlight").forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", event.clientX - rect.left + "px");
+        card.style.setProperty("--my", event.clientY - rect.top + "px");
+      });
+    });
+
+    // Magnetic controls
+    if (matchMedia("(pointer:fine)").matches && !reducedMotion.matches) {
+      document.querySelectorAll(".magnetic").forEach(element => {
+        element.addEventListener("pointermove", event => {
+          const rect = element.getBoundingClientRect();
+          const x = (event.clientX - rect.left - rect.width / 2) * .11;
+          const y = (event.clientY - rect.top - rect.height / 2) * .11;
+          element.style.transform = `translate(${x}px,${y}px)`;
+        });
+        element.addEventListener("pointerleave", () => element.style.transform = "");
+      });
+    }
+
+    // Recruiter evidence tabs
+    document.querySelectorAll(".evidence-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".evidence-tab").forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".evidence-panel").forEach(panel => panel.classList.remove("active"));
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.getElementById(tab.dataset.evidence).classList.add("active");
+      });
+    });
+
+    // Project filters
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".project").forEach(project => {
+          const categories = project.dataset.category.split(" ");
+          project.classList.toggle("hidden", filter !== "all" && !categories.includes(filter));
+        });
+      });
+    });
+
+    // Project perspective
+    if (matchMedia("(pointer:fine)").matches && !reducedMotion.matches) {
+      document.querySelectorAll(".project").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          const rect = card.getBoundingClientRect();
+          const rotateX = ((event.clientY - rect.top) / rect.height - .5) * -2.8;
+          const rotateY = ((event.clientX - rect.left) / rect.width - .5) * 3.8;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        card.addEventListener("pointerleave", () => card.style.transform = "");
+      });
+    }
+
+    // Timeline
+    const timeline = document.getElementById("timeline");
+    const timelineItems = document.querySelectorAll(".timeline-item");
+    const timelineObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle("visible", entry.isIntersecting));
+    }, {threshold:.4});
+
+    timelineItems.forEach(item => timelineObserver.observe(item));
+
+    function updateTimeline() {
+      const rect = timeline.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(100, ((innerHeight * .65 - rect.top) / rect.height) * 100));
+      timeline.style.setProperty("--progress", progress + "%");
+    }
+
+    addEventListener("scroll", updateTimeline, {passive:true});
+    updateTimeline();
+
+    document.querySelectorAll(".expand").forEach(button => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".timeline-card");
+        const open = card.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? "Hide details −" : "View details +";
+      });
+    });
+
+    // Dhaka time
+    function updateDhakaTime() {
+      document.getElementById("localTime").textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone:"Asia/Dhaka",
+        hour:"2-digit",
+        minute:"2-digit",
+        second:"2-digit",
+        hour12:false
+      }).format(new Date());
+    }
+
+    updateDhakaTime();
+    setInterval(updateDhakaTime, 1000);
+
+    // Clipboard and toast
+    const toast = document.getElementById("toast");
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.getElementById("copyEmail").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("jtansiv@gmail.com");
+        showToast("Email copied to clipboard.");
+      } catch {
+        showToast("Email: jtansiv@gmail.com");
+      }
+    });
+
+    // Contact form
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+
+      location.href = `mailto:jtansiv@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
