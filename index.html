@@ -67,6 +67,43 @@
     ::selection{color:#fff;background:var(--emerald)}
     :focus-visible{outline:2px solid var(--emerald);outline-offset:4px}
 
+    /* ===== Full-page data-core background ===== */
+    #bg-scene{
+      position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background:
+        radial-gradient(circle at 72% 38%,var(--indigo-soft),transparent 46%),
+        linear-gradient(var(--line) 1px,transparent 1px),
+        linear-gradient(90deg,var(--line) 1px,transparent 1px),
+        var(--bg);
+      background-size:auto,38px 38px,38px 38px,auto;
+      transition:background .4s;
+    }
+    #bg-scene canvas{width:100%;height:100%;display:block;opacity:.9}
+    /* readability veil so copy stays legible over the core */
+    #bg-veil{
+      position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(circle at 50% 36%,transparent,color-mix(in srgb,var(--bg) 62%,transparent) 68%,color-mix(in srgb,var(--bg) 86%,transparent));
+    }
+    .bg-scene-tag{
+      position:fixed;top:92px;left:max(20px,calc((100% - var(--max))/2 + 2px));z-index:-1;pointer-events:none;
+      color:var(--quiet);font:500 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;
+    }
+
+    /* ===== Custom cursor ===== */
+    .cursor-dot,.cursor-ring{
+      position:fixed;top:0;left:0;z-index:300;pointer-events:none;border-radius:50%;
+      transform:translate(-50%,-50%);mix-blend-mode:difference;will-change:transform;
+    }
+    .cursor-dot{width:7px;height:7px;background:#fff}
+    .cursor-ring{
+      width:34px;height:34px;border:1.5px solid rgba(255,255,255,.7);
+      transition:width .25s var(--ease),height .25s var(--ease),border-color .25s,background .25s,opacity .25s;
+    }
+    .cursor-ring.hover{width:54px;height:54px;border-color:var(--emerald);background:color-mix(in srgb,var(--emerald) 14%,transparent)}
+    .cursor-ring.down{width:22px;height:22px;border-color:var(--indigo)}
+    .cursor-ring.hidden,.cursor-dot.hidden{opacity:0}
+    body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor .magnetic,body.has-cursor input,body.has-cursor textarea{cursor:none}
+
     .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
     .section{position:relative;padding:104px 0;scroll-margin-top:92px}
     .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:46px}
@@ -161,15 +198,18 @@
       gap:10px;
     }
     .nav.lifted{box-shadow:0 22px 60px -28px #000}
-    .nav-links{position:relative;display:flex;gap:3px}
+    .nav-links{position:relative;display:flex;gap:2px}
     .nav-indicator{
       position:absolute;top:0;left:0;height:100%;border-radius:999px;background:var(--surface-hover);
       opacity:0;transform:translateX(0);transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s;
     }
-    .nav-links a{position:relative;z-index:1;padding:8px 10px;border-radius:999px;color:var(--muted);font-size:.79rem;white-space:nowrap;transition:color .25s}
+    .nav-links a{position:relative;z-index:1;padding:8px 8px;border-radius:999px;color:var(--muted);font-size:.73rem;white-space:nowrap;transition:color .25s}
     .nav-links a:hover,.nav-links a.active{color:var(--text)}
     .nav-actions{display:flex;align-items:center;gap:7px}
     .nav-cv{display:inline-flex}
+    .availability{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 .65rem/1 var(--mono)}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 5px var(--emerald-soft);animation:pulse 2s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
     .icon-button{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);cursor:pointer;transition:transform .35s var(--ease),border-color .25s,background .25s}
     .icon-button:hover{transform:translateY(-2px) rotate(6deg);border-color:var(--indigo);background:var(--indigo-soft)}
     .theme-icon-sun,.theme-icon-moon{grid-area:1/1;transition:opacity .3s,transform .45s var(--ease)}
@@ -178,6 +218,8 @@
     html[data-theme="light"] .theme-icon-sun{opacity:0;transform:rotate(50deg) scale(.5)}
     html[data-theme="light"] .theme-icon-moon{opacity:1;transform:rotate(0)}
     .menu-button{display:none}
+    @media(max-width:1250px){.nav-cv .cv-label{display:none}}
+    @media(max-width:1120px){.availability{display:none}}
 
     .mobile-menu{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(22px)}
     .mobile-menu.open{display:grid}
@@ -195,10 +237,10 @@
     @keyframes menuLink{to{opacity:1;transform:none}}
     .mobile-cv{margin-top:14px}
 
-    /* ===== HERO — rebuilt, no overlap ===== */
+    /* ===== HERO — two separated cards over the background core ===== */
     .hero{min-height:100svh;padding:118px 0 56px;display:flex;align-items:center}
-    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:start}
-    .hero-copy{padding-top:8px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
+    .hero-copy{padding:34px}
     .hero-top-row{display:flex;align-items:center;gap:18px;margin-bottom:22px}
     .hero-photo{
       flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;position:relative;
@@ -228,33 +270,20 @@
     .hero-proof b{display:block;font:600 1.12rem/1.25 var(--display);font-variant-numeric:tabular-nums}
     .hero-proof span{color:var(--quiet);font:400 .66rem/1 var(--mono)}
 
-    /* Visual: profile.py pinned top-left, sphere fills behind */
-    .hero-visual{position:relative;min-height:520px;display:flex}
-    #three-scene{
-      position:absolute;inset:0;overflow:hidden;border:1px solid var(--line);border-radius:30px;
-      background:
-        radial-gradient(circle at 50% 44%,var(--indigo-soft),transparent 42%),
-        linear-gradient(var(--line) 1px,transparent 1px),
-        linear-gradient(90deg,var(--line) 1px,transparent 1px),
-        var(--bg-soft);
-      background-size:auto,34px 34px,34px 34px,auto;
-      transition:background .4s;
-    }
-    #three-scene canvas{width:100%;height:100%;display:block}
-    .scene-tag{position:absolute;top:18px;left:20px;z-index:2;color:var(--quiet);font:500 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
-    .terminal{
-      position:absolute;top:50px;left:20px;z-index:3;width:min(360px,calc(100% - 40px));
-      box-shadow:0 30px 65px -28px #000;
-    }
+    /* Visual card — terminal only, sits beside the copy, no overlap */
+    .hero-visual{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:360px}
+    .terminal{width:100%;box-shadow:0 30px 65px -28px #000}
     .terminal-bar{height:38px;padding:0 13px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
     .terminal-bar i{width:9px;height:9px;border-radius:50%;background:#FF5F57}
     .terminal-bar i:nth-child(2){background:#FEBB2E}
     .terminal-bar i:nth-child(3){background:#28C840}
     .terminal-bar span{margin-left:auto;color:var(--quiet);font:400 .62rem var(--mono)}
-    .terminal-body{padding:17px;color:var(--muted);font:400 .72rem/1.85 var(--mono)}
+    .terminal-body{padding:20px;color:var(--muted);font:400 .78rem/2 var(--mono)}
     .terminal-body .green{color:var(--emerald)}
     .terminal-body .indigo{color:var(--indigo)}
     .terminal-body .muted{color:var(--quiet)}
+    .hero-visual-note{margin-top:14px;display:flex;align-items:center;gap:8px;color:var(--quiet);font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .hero-visual-note i{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px var(--emerald-soft)}
 
     /* Profile */
     .profile-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
@@ -324,7 +353,6 @@
     .project.hidden{display:none}
     .project-preview{position:relative;height:215px;overflow:hidden;border-bottom:1px solid var(--line);transform:translateZ(26px)}
 
-    /* theme: forecasting (energy) — animated waveform */
     .theme-forecast{background:linear-gradient(150deg,#0c2b22,#07130f 70%)}
     html[data-theme=light] .theme-forecast{background:linear-gradient(150deg,#d8f3e9,#eef7f3 70%)}
     .wave-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.5}
@@ -333,7 +361,6 @@
     .wave-path.alt{stroke:var(--indigo);stroke-width:1.6;opacity:.65}
     .wave-dot{fill:var(--emerald)}
 
-    /* theme: vision (leaf/plant) — rotating hex scan */
     .theme-vision{background:linear-gradient(150deg,#1c2a12,#0d140a 70%)}
     html[data-theme=light] .theme-vision{background:linear-gradient(150deg,#e4efd2,#f2f7ea 70%)}
     .hex-field{position:absolute;inset:0;display:grid;place-items:center}
@@ -342,14 +369,12 @@
     @keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
     .leaf-icon{position:relative;z-index:2;width:46%;height:auto;opacity:.92;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--emerald) 50%,transparent))}
 
-    /* theme: transformer (attention heads) — grid of pulsing cells */
     .theme-transformer{background:linear-gradient(150deg,#211a35,#120f1f 70%)}
     html[data-theme=light] .theme-transformer{background:linear-gradient(150deg,#e2ddf7,#f1eefb 70%)}
     .attention-grid{position:absolute;inset:30px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);gap:4px}
     .attention-grid i{border-radius:3px;background:color-mix(in srgb,var(--indigo) 18%,transparent);animation:attn 3.6s ease-in-out infinite}
     @keyframes attn{0%,100%{background:color-mix(in srgb,var(--indigo) 14%,transparent)}50%{background:color-mix(in srgb,var(--indigo) 75%,transparent)}}
 
-    /* theme: analytics (customer segments) — orbiting clusters */
     .theme-analytics{background:linear-gradient(150deg,#122a2b,#0b1718 70%)}
     html[data-theme=light] .theme-analytics{background:linear-gradient(150deg,#d4eef0,#edf8f8 70%)}
     .orbit-field{position:absolute;inset:0}
@@ -357,13 +382,11 @@
     .orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px color-mix(in srgb,var(--emerald) 70%,transparent);animation:orbit linear infinite}
     @keyframes orbit{from{transform:rotate(0) translateX(var(--r)) rotate(0)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
 
-    /* theme: retail EDA — bar chart skyline */
     .theme-retail{background:linear-gradient(150deg,#2b2213,#16110a 70%)}
     html[data-theme=light] .theme-retail{background:linear-gradient(150deg,#f3e6cf,#faf3e6 70%)}
     .skyline{position:absolute;inset:48px 44px 36px;display:flex;align-items:flex-end;gap:7px}
     .skyline i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--amber),color-mix(in srgb,var(--amber) 15%,transparent));transform-origin:bottom;animation:skyline 2.6s ease-in-out infinite alternate}
 
-    /* theme: full-stack (task manager) — floating UI window */
     .theme-stack{background:linear-gradient(150deg,#14213a,#0b1220 70%)}
     html[data-theme=light] .theme-stack{background:linear-gradient(150deg,#dbe4fb,#eef1fc 70%)}
     .float-window{position:absolute;inset:34px 30px;border:1px solid var(--line-strong);border-radius:14px;background:var(--bg-soft);box-shadow:0 30px 60px -28px #000;transform:perspective(600px) rotateX(8deg) rotateY(-6deg);animation:floaty 4.5s ease-in-out infinite}
@@ -422,46 +445,26 @@
     .credential p{color:var(--muted);font-size:.81rem}
     .credential a{display:inline-block;margin-top:9px;color:var(--indigo);font:600 .71rem var(--mono)}
 
-    /* ===== References — new section ===== */
+    /* ===== References ===== */
     .reference-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;align-items:stretch}
-    .reference-card{
-      display:flex;flex-direction:column;padding:26px;
-      opacity:0;transform:translateY(28px);
-      transition:opacity .6s var(--ease),transform .6s var(--ease),background .35s,border-color .3s,box-shadow .4s;
-    }
-    .reference-card.visible{
-      opacity:1;transform:none;
-      transition:opacity .6s var(--ease),transform .45s var(--ease),background .35s,border-color .3s,box-shadow .4s;
-    }
-    .reference-card:hover{
-      transform:translateY(-6px);
-      border-color:color-mix(in srgb,var(--indigo) 42%,transparent);
-      box-shadow:0 32px 68px -30px color-mix(in srgb,var(--indigo) 50%,transparent);
-    }
+    .reference-cell{display:flex;min-width:0;opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--delay,0ms)}
+    .reference-cell.visible{opacity:1;transform:none}
+    .reference-card{display:flex;flex-direction:column;flex:1;width:100%;padding:28px;will-change:transform;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+    .reference-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--emerald) 42%,transparent);box-shadow:0 34px 72px -40px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb,var(--emerald) 22%,transparent)}
     .reference-head{display:flex;align-items:center;gap:14px}
-    .reference-avatar{
-      flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
-      border:1px solid var(--line-strong);color:#fff;font:700 .95rem var(--display);
-      background:linear-gradient(135deg,var(--indigo),var(--emerald));
-      transition:transform .45s var(--ease);
-    }
-    .reference-card:hover .reference-avatar{transform:scale(1.08) rotate(-4deg)}
-    .reference-name{margin:0;font-size:1.05rem;line-height:1.25}
-    .reference-role{display:block;margin-top:4px;color:var(--emerald);font-size:.74rem;line-height:1.45}
-    .reference-quote{
-      margin:20px 0 0;padding:0 0 0 16px;
-      border-left:2px solid color-mix(in srgb,var(--emerald) 45%,transparent);
-    }
-    .reference-quote::before{content:"\201C";display:block;margin-bottom:7px;color:var(--quiet);font:700 1.7rem/.5 var(--display)}
-    .reference-quote p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.7}
-    .reference-contact{display:grid;gap:8px;margin-top:auto;padding-top:20px}
-    .reference-link{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;transition:color .25s,transform .3s var(--ease)}
-    .reference-link:hover{color:var(--text);transform:translateX(4px)}
-    .reference-link svg{width:15px;height:15px;flex:none;color:var(--quiet);transition:color .25s}
-    .reference-link:hover svg{color:var(--emerald)}
-    .reference-card .button{width:100%;margin-top:14px}
+    .reference-avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);color:#fff;font:600 .82rem var(--display);background:linear-gradient(135deg,var(--indigo),var(--emerald))}
+    .reference-head h3{margin:0;font-size:1.06rem}
+    .reference-role{display:block;margin-top:3px;color:var(--emerald);font-size:.74rem;line-height:1.4}
+    .reference-card blockquote{margin:20px 0 0;padding:2px 0 0 18px;border-left:2px solid var(--line-strong);color:var(--muted);font-size:.9rem;line-height:1.7}
+    .reference-card blockquote p{margin:0}
+    .reference-contacts{display:grid;gap:8px;margin-top:auto;padding-top:24px}
+    .reference-contact{display:inline-flex;align-items:center;gap:10px;min-width:0;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);font:500 .74rem/1.3 var(--mono);transition:transform .3s var(--ease),border-color .25s,color .25s,background .25s}
+    .reference-contact:hover{transform:translateY(-2px);border-color:var(--indigo);color:var(--text);background:var(--indigo-soft)}
+    .reference-contact svg{flex:none;width:15px;height:15px;color:var(--indigo)}
+    .reference-contact span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .reference-letter{margin-top:14px;width:100%}
 
-    /* ===== Contact — redesigned ===== */
+    /* ===== Contact ===== */
     .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:19px}
     .contact-copy{padding:36px;display:flex;flex-direction:column}
     .contact-copy p{color:var(--muted)}
@@ -516,20 +519,18 @@
     .reveal{opacity:0;transform:translateY(25px) scale(.992);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:var(--delay,0ms)}
     .reveal.visible{opacity:1;transform:none}
 
-    /* Navigation collapses earlier so eight links never overflow the pill */
-    @media(max-width:1100px){
+    @media(max-width:1000px){
       .nav-links,.nav-indicator{display:none}
       .menu-button{display:grid}
-    }
-    @media(max-width:1000px){
-      .hero-grid{grid-template-columns:1fr}
-      .hero-visual{min-height:440px}
+      .hero-grid{grid-template-columns:1fr;gap:26px}
+      .hero-visual{min-height:0}
       .profile-grid{grid-template-columns:1fr}
       .project-grid,.contact-grid{grid-template-columns:1fr}
       .credential-grid{grid-template-columns:1fr 1fr}
-      .reference-grid{grid-template-columns:1fr 1fr}
       .experience-card{grid-template-columns:180px 1fr}
       .section-head{align-items:flex-start;flex-direction:column}
+      .reference-grid{grid-template-columns:repeat(2,1fr)}
+      .reference-cell:last-child{grid-column:1/-1;max-width:640px;margin-inline:auto}
     }
     @media(max-width:760px){
       .evidence-shell{grid-template-columns:1fr;min-height:0}
@@ -537,7 +538,6 @@
       .evidence-tabs{display:flex;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
       .evidence-tab{width:auto;min-width:max-content;gap:16px}
       .evidence-kpis{grid-template-columns:1fr}
-      .reference-grid{grid-template-columns:1fr}
       .field-row{grid-template-columns:1fr}
     }
     @media(max-width:650px){
@@ -551,9 +551,10 @@
       .nav{top:8px;width:calc(100% - 18px);min-height:52px;padding:5px 6px 5px 9px}
       .brand-mark{width:34px;height:34px}
       .nav-cv .button{min-height:38px;padding:0 12px;font-size:.73rem}
-      .nav-cv .cv-label{display:none}
+      .bg-scene-tag{top:72px;font-size:.52rem}
       .hero{min-height:auto;padding:92px 0 36px}
-      .hero-grid{gap:24px}
+      .hero-grid{gap:18px}
+      .hero-copy{padding:20px}
       .hero-top-row{gap:13px;margin-bottom:16px}
       .hero-photo{width:56px;height:56px}
       .hero-kicker-pills{gap:6px}
@@ -567,11 +568,8 @@
       .hero-proof div{padding:0 7px 0 0;border-right:1px solid var(--line)}
       .hero-proof b{font-size:.95rem}
       .hero-proof span{font-size:.54rem;line-height:1.3}
-      .hero-visual{min-height:300px}
-      .scene-tag{top:11px;left:13px;font-size:.5rem}
-      .terminal{top:38px;left:13px;width:min(260px,calc(100% - 26px))}
-      .terminal-body{padding:11px;font-size:.56rem;line-height:1.7}
-      .terminal-bar{height:30px}
+      .terminal-body{padding:14px;font-size:.66rem;line-height:1.85}
+      .terminal-bar{height:32px}
       .profile-card,.metrics-card,.contact-copy,.contact-form,.evidence-nav,.evidence-main{padding:18px}
       .profile-card h3{margin-top:13px;font-size:1.4rem}
       .value-strip{grid-template-columns:1fr;gap:8px;margin-top:16px}
@@ -600,9 +598,11 @@
       .publication h3{font-size:.95rem}
       .credential-grid{grid-template-columns:1fr;gap:12px}
       .credential{padding:17px}
-      .reference-card{padding:18px}
-      .reference-head{gap:12px}
-      .reference-quote{margin-top:16px}
+      .reference-grid{grid-template-columns:1fr;gap:14px}
+      .reference-cell:last-child{grid-column:auto;max-width:none;margin-inline:0}
+      .reference-card{padding:20px}
+      .reference-card blockquote{font-size:.85rem}
+      .reference-contacts{padding-top:18px}
       .timeline-item{padding-left:42px;margin-bottom:12px}
       .timeline::before{left:9px}
       .timeline-dot{left:1px;width:15px;height:15px;top:24px}
@@ -617,23 +617,34 @@
       .container{width:calc(100% - 20px)}
       .section{padding:46px 0}
       .hero{padding-top:84px}
-      .hero-visual{min-height:260px}
-      .terminal{display:none}
       .metrics-grid{grid-template-columns:1fr}
       .project-preview{height:130px}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-      .reveal{opacity:1;transform:none}
-      .reference-card{opacity:1;transform:none}
+      .reveal,.reference-cell{opacity:1;transform:none}
       .brand-mark .trace{stroke-dashoffset:0}
       .brand-mark .node{opacity:1}
+      .cursor-dot,.cursor-ring{display:none}
+      body.has-cursor,body.has-cursor *{cursor:auto!important}
+    }
+    /* Coarse pointers never get the custom cursor */
+    @media(pointer:coarse){
+      .cursor-dot,.cursor-ring{display:none}
+      body.has-cursor,body.has-cursor *{cursor:auto!important}
     }
   </style>
 </head>
 
 <body>
+  <div id="bg-scene" aria-hidden="true"></div>
+  <div id="bg-veil" aria-hidden="true"></div>
+  <span class="bg-scene-tag" aria-hidden="true">Data intelligence core</span>
+
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -666,6 +677,8 @@
     </div>
 
     <div class="nav-actions">
+      <div class="availability"><i class="status-dot" aria-hidden="true"></i><span>Open to opportunities</span></div>
+
       <span class="nav-cv">
         <a class="button primary small" id="navCvButton" href="./assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf" aria-label="Download CV as PDF">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -706,7 +719,7 @@
   <main>
     <section class="hero section" id="home">
       <div class="container hero-grid">
-        <div class="hero-copy" id="heroCopy">
+        <article class="hero-copy glass spotlight" id="heroCopy">
           <div class="hero-top-row">
             <div class="hero-photo">
               <span class="hero-photo-ring" aria-hidden="true"></span>
@@ -763,12 +776,9 @@
             <div><b class="counter" data-target="15" data-suffix="%">15%</b><span>lower forecasting error</span></div>
             <div><b class="counter" data-target="92" data-suffix="%">92%</b><span>image classification accuracy</span></div>
           </div>
-        </div>
+        </article>
 
         <div class="hero-visual" id="heroVisual">
-          <div id="three-scene" aria-hidden="true"></div>
-          <span class="scene-tag">Data intelligence core</span>
-
           <div class="terminal glass spotlight">
             <div class="terminal-bar"><i></i><i></i><i></i><span>tansiv@portfolio ~ profile.py</span></div>
             <div class="terminal-body">
@@ -779,6 +789,7 @@
               <div>&nbsp;&nbsp;status = <span class="green">"open_to_opportunities"</span></div>
             </div>
           </div>
+          <span class="hero-visual-note"><i></i> Live data intelligence core · animated background</span>
         </div>
       </div>
     </section>
@@ -849,15 +860,15 @@
             <h3>Capability map</h3>
             <p>Select an area to see related outcomes, scale and source work.</p>
             <div class="evidence-tabs" role="tablist" aria-label="Evidence categories">
-              <button class="evidence-tab active" type="button" data-evidence="forecasting" role="tab" id="tab-forecasting" aria-controls="forecasting" aria-selected="true">Forecasting <span>01</span></button>
-              <button class="evidence-tab" type="button" data-evidence="vision" role="tab" id="tab-vision" aria-controls="vision" aria-selected="false">Computer vision <span>02</span></button>
-              <button class="evidence-tab" type="button" data-evidence="analytics" role="tab" id="tab-analytics" aria-controls="analytics" aria-selected="false">Analytics <span>03</span></button>
-              <button class="evidence-tab" type="button" data-evidence="engineering" role="tab" id="tab-engineering" aria-controls="engineering" aria-selected="false">Engineering <span>04</span></button>
+              <button class="evidence-tab active" type="button" data-evidence="forecasting" role="tab" aria-selected="true">Forecasting <span>01</span></button>
+              <button class="evidence-tab" type="button" data-evidence="vision" role="tab" aria-selected="false">Computer vision <span>02</span></button>
+              <button class="evidence-tab" type="button" data-evidence="analytics" role="tab" aria-selected="false">Analytics <span>03</span></button>
+              <button class="evidence-tab" type="button" data-evidence="engineering" role="tab" aria-selected="false">Engineering <span>04</span></button>
             </div>
           </aside>
 
           <div class="evidence-main">
-            <article class="evidence-panel active" id="forecasting" role="tabpanel" aria-labelledby="tab-forecasting">
+            <article class="evidence-panel active" id="forecasting">
               <span class="pill green">Time-series machine learning</span>
               <h3>Energy-demand forecasting across Bangladesh</h3>
               <p>Developed an end-to-end LSTM-XGBoost workflow with engineered temporal features and a structured ETL process.</p>
@@ -877,12 +888,12 @@
               </div>
             </article>
 
-            <article class="evidence-panel" id="vision" role="tabpanel" aria-labelledby="tab-vision">
+            <article class="evidence-panel" id="vision">
               <span class="pill indigo">Deep learning & image classification</span>
               <h3>Agricultural and medicinal-plant vision models</h3>
               <p>Applied transfer learning, augmentation and transformer architectures to visually complex agricultural datasets.</p>
               <div class="evidence-kpis">
-                <div class="evidence-kpi><b class="counter" data-target="5000" data-suffix="+">5,000+</b><span>agricultural images</span></div>
+                <div class="evidence-kpi"><b class="counter" data-target="5000" data-suffix="+">5,000+</b><span>agricultural images</span></div>
                 <div class="evidence-kpi"><b class="counter" data-target="92" data-suffix="%">92%</b><span>leaf-disease classification accuracy</span></div>
                 <div class="evidence-kpi"><b>10–12%</b><span>precision gain over CNN baselines</span></div>
               </div>
@@ -897,7 +908,7 @@
               </div>
             </article>
 
-            <article class="evidence-panel" id="analytics" role="tabpanel" aria-labelledby="tab-analytics">
+            <article class="evidence-panel" id="analytics">
               <span class="pill green">Behavioural & retail analytics</span>
               <h3>Segmentation and exploratory analysis at useful scale</h3>
               <p>Converted customer and transaction records into interpretable clusters and measurable commercial relationships.</p>
@@ -917,7 +928,7 @@
               </div>
             </article>
 
-            <article class="evidence-panel" id="engineering" role="tabpanel" aria-labelledby="tab-engineering">
+            <article class="evidence-panel" id="engineering">
               <span class="pill indigo">Software & automation</span>
               <h3>Data work supported by practical engineering</h3>
               <p>Built full-stack applications, role-based access controls and business workflows alongside data and ML projects.</p>
@@ -1227,7 +1238,7 @@
             <span class="timeline-dot"></span>
             <div class="timeline-card glass spotlight">
               <div class="timeline-top">
-                <div><h3>Higher Secondary Certificate</h3><div class="institution">Ideal College, Dhanmond</div></div>
+                <div><h3>Higher Secondary Certificate</h3><div class="institution">Ideal College, Dhanmondi</div></div>
                 <span class="date">2020</span>
               </div>
               <p class="timeline-summary">Science · GPA 4.50/5.00.</p>
@@ -1283,107 +1294,103 @@
       </div>
     </section>
 
-    <!-- ===== References — inserted directly above the contact section ===== -->
-    <section class="section" id="references" aria-labelledby="referencesTitle">
+    <section class="section" id="references">
       <div class="container">
         <div class="section-head">
           <div>
             <div class="eyebrow">08 · References</div>
-            <h2 id="referencesTitle">Recommended by<br><span class="gradient">academic leaders.</span></h2>
+            <h2>Recommended in<br><span class="gradient">their own words.</span></h2>
           </div>
-          <p class="lead">Referees from East West University who supervised my thesis and taught my core AI and machine-learning coursework.</p>
+          <p class="lead">Faculty from East West University who taught me, supervised my thesis and can speak to my readiness for graduate study.</p>
         </div>
 
         <div class="reference-grid">
-          <article class="reference-card glass spotlight">
-            <div class="reference-head">
-              <span class="reference-avatar" aria-hidden="true">MI</span>
-              <div>
-                <h3 class="reference-name">Dr. Maheen Islam</h3>
-                <span class="reference-role">Chairperson and Associate Professor</span>
+          <div class="reference-cell" style="--delay:100ms">
+            <article class="reference-card glass spotlight">
+              <div class="reference-head">
+                <span class="reference-avatar" aria-hidden="true">MI</span>
+                <div>
+                  <h3>Dr. Maheen Islam</h3>
+                  <span class="reference-role">Chairperson and Associate Professor<br>East West University</span>
+                </div>
               </div>
-            </div>
-
-            <blockquote class="reference-quote">
-              <p>I have known him through his undergraduate studies and thesis. He is conscientious, reasons clearly, and works well both independently and with others. I strongly recommend him.</p>
-            </blockquote>
-
-            <div class="reference-contact">
-              <a class="reference-link" href="mailto:maheen@ewubd.edu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                maheen@ewubd.edu
-              </a>
-              <a class="reference-link" href="tel:+8809666775577">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
-                (+880) 9666775577
-              </a>
-            </div>
-
-            <a class="button secondary small" href="https://drive.google.com/file/d/17jSxRquBRe4JRX7Dsqa89aR2wETCckah/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Maheen Islam’s recommendation letter (opens in a new tab)">
-              View Recommendation Letter
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </article>
-
-          <article class="reference-card glass spotlight">
-            <div class="reference-head">
-              <span class="reference-avatar" aria-hidden="true">AR</span>
-              <div>
-                <h3 class="reference-name">Dr. Ahmed Wasif Reza</h3>
-                <span class="reference-role">Professor and Dean, Faculty of Sciences and Engineering</span>
+              <blockquote>
+                <p>“I have known him through his undergraduate studies and thesis. He is conscientious, reasons clearly, and works well both independently and with others. I strongly recommend him.”</p>
+              </blockquote>
+              <div class="reference-contacts">
+                <a class="reference-contact" href="mailto:maheen@ewubd.edu">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span>maheen@ewubd.edu</span>
+                </a>
+                <a class="reference-contact" href="tel:+8809666775577">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                  <span>(+880) 9666775577</span>
+                </a>
+                <a class="button secondary small reference-letter" href="https://drive.google.com/file/d/17jSxRquBRe4JRX7Dsqa89aR2wETCckah/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                  View Recommendation Letter
+                </a>
               </div>
-            </div>
+            </article>
+          </div>
 
-            <blockquote class="reference-quote">
-              <p>I taught him in Digital Image Processing. He is dedicated, persistent, and eager to learn. I strongly recommend him for admission to the MSc program.</p>
-            </blockquote>
-
-            <div class="reference-contact">
-              <a class="reference-link" href="mailto:wasif@ewubd.edu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                wasif@ewubd.edu
-              </a>
-              <a class="reference-link" href="tel:+8809666775577">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
-                (+880) 9666775577
-              </a>
-            </div>
-
-            <a class="button secondary small" href="https://drive.google.com/file/d/1gM2UIurz8ibqSKWdS72Ej64P_mmeuj5e/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Ahmed Wasif Reza’s recommendation letter (opens in a new tab)">
-              View Recommendation Letter
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </article>
-
-          <article class="reference-card glass spotlight">
-            <div class="reference-head">
-              <span class="reference-avatar" aria-hidden="true">RI</span>
-              <div>
-                <h3 class="reference-name">Dr. Raihan Ul Islam</h3>
-                <span class="reference-role">Associate Professor</span>
+          <div class="reference-cell" style="--delay:200ms">
+            <article class="reference-card glass spotlight">
+              <div class="reference-head">
+                <span class="reference-avatar" aria-hidden="true">AR</span>
+                <div>
+                  <h3>Dr. Ahmed Wasif Reza</h3>
+                  <span class="reference-role">Professor and Dean, Faculty of Sciences and Engineering<br>East West University</span>
+                </div>
               </div>
-            </div>
+              <blockquote>
+                <p>“I taught him in Digital Image Processing. He is dedicated, persistent, and eager to learn. I strongly recommend him for admission to the MSc program.”</p>
+              </blockquote>
+              <div class="reference-contacts">
+                <a class="reference-contact" href="mailto:wasif@ewubd.edu">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span>wasif@ewubd.edu</span>
+                </a>
+                <a class="reference-contact" href="tel:+8809666775577">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                  <span>(+880) 9666775577</span>
+                </a>
+                <a class="button secondary small reference-letter" href="https://drive.google.com/file/d/1gM2UIurz8ibqSKWdS72Ej64P_mmeuj5e/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                  View Recommendation Letter
+                </a>
+              </div>
+            </article>
+          </div>
 
-            <blockquote class="reference-quote">
-              <p>I taught him Artificial Intelligence and Machine Learning. He is independent and thorough in research and reliable in group work. I strongly recommend him for graduate studies.</p>
-            </blockquote>
-
-            <div class="reference-contact">
-              <a class="reference-link" href="mailto:raihan.islam@ewubd.edu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                raihan.islam@ewubd.edu
-              </a>
-              <a class="reference-link" href="tel:+8809666775577">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
-                (+880) 9666775577
-              </a>
-            </div>
-
-            <a class="button secondary small" href="https://drive.google.com/file/d/1fLaY0G-ymhinRs7XppGw7IUGruKnzx_l/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Raihan Ul Islam’s recommendation letter (opens in a new tab)">
-              View Recommendation Letter
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </article>
+          <div class="reference-cell" style="--delay:300ms">
+            <article class="reference-card glass spotlight">
+              <div class="reference-head">
+                <span class="reference-avatar" aria-hidden="true">RI</span>
+                <div>
+                  <h3>Dr. Raihan Ul Islam</h3>
+                  <span class="reference-role">Associate Professor<br>East West University</span>
+                </div>
+              </div>
+              <blockquote>
+                <p>“I taught him Artificial Intelligence and Machine Learning. He is independent and thorough in research and reliable in group work. I strongly recommend him for graduate studies.”</p>
+              </blockquote>
+              <div class="reference-contacts">
+                <a class="reference-contact" href="mailto:raihan.islam@ewubd.edu">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span>raihan.islam@ewubd.edu</span>
+                </a>
+                <a class="reference-contact" href="tel:+8809666775577">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                  <span>(+880) 9666775577</span>
+                </a>
+                <a class="button secondary small reference-letter" href="https://drive.google.com/file/d/1fLaY0G-ymhinRs7XppGw7IUGruKnzx_l/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                  View Recommendation Letter
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -1406,41 +1413,25 @@
             <div class="contact-channels">
               <button class="channel" id="copyEmail" type="button" aria-label="Copy email address">
                 <span class="channel-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                    <path d="m3 7 9 6 9-6"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 </span>
-                <span class="channel-text">
-                  <strong>Email</strong>
-                  <span>jtansiv@gmail.com</span>
-                </span>
+                <span class="channel-text"><strong>Email</strong><span>jtansiv@gmail.com</span></span>
                 <span class="channel-action">Copy</span>
               </button>
 
               <a class="channel" href="tel:+8801837011572">
                 <span class="channel-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
                 </span>
-                <span class="channel-text">
-                  <strong>Phone</strong>
-                  <span>+880 1837-011572</span>
-                </span>
+                <span class="channel-text"><strong>Phone</strong><span>+880 1837-011572</span></span>
                 <span class="channel-action">Call</span>
               </a>
 
               <a class="channel" href="https://www.linkedin.com/in/tansiv-jubayer/" target="_blank" rel="noopener noreferrer">
                 <span class="channel-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.33 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.11 20.45H3.55V9h3.56v11.45Z"/>
-                  </svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.850 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.33 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.11 20.45H3.55V9h3.56v11.45Z"/></svg>
                 </span>
-                <span class="channel-text">
-                  <strong>LinkedIn</strong>
-                  <span>tansiv-jubayer</span>
-                </span>
+                <span class="channel-text"><strong>LinkedIn</strong><span>tansiv-jubayer</span></span>
                 <span class="channel-action">Open ↗</span>
               </a>
             </div>
@@ -1528,6 +1519,58 @@
 
     if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
+    /* ===== Custom cursor: instant dot + eased trailing ring ===== */
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+    const interactiveSelector = "a, button, .magnetic, .channel, .filter, .evidence-tab, input, textarea, label";
+
+    if (finePointer && !reduceMotion && cursorDot && cursorRing) {
+      document.body.classList.add("has-cursor");
+      cursorDot.classList.add("hidden");
+      cursorRing.classList.add("hidden");
+
+      let mouseX = innerWidth / 2;
+      let mouseY = innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+
+      addEventListener("pointermove", event => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        cursorDot.style.transform = `translate3d(${mouseX}px,${mouseY}px,0) translate(-50%,-50%)`;
+        cursorDot.classList.remove("hidden");
+        cursorRing.classList.remove("hidden");
+      }, { passive: true });
+
+      (function followCursor() {
+        ringX += (mouseX - ringX) * .18;
+        ringY += (mouseY - ringY) * .18;
+        cursorRing.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
+        requestAnimationFrame(followCursor);
+      })();
+
+      document.addEventListener("pointerover", event => {
+        if (event.target.closest(interactiveSelector)) cursorRing.classList.add("hover");
+      });
+
+      document.addEventListener("pointerout", event => {
+        const from = event.target.closest(interactiveSelector);
+        const to = event.relatedTarget && event.relatedTarget.closest ? event.relatedTarget.closest(interactiveSelector) : null;
+        if (from && from !== to) cursorRing.classList.remove("hover");
+      });
+
+      addEventListener("pointerdown", () => cursorRing.classList.add("down"));
+      addEventListener("pointerup", () => cursorRing.classList.remove("down"));
+
+      document.documentElement.addEventListener("mouseleave", () => {
+        cursorDot.classList.add("hidden");
+        cursorRing.classList.add("hidden");
+      });
+    } else {
+      cursorDot?.remove();
+      cursorRing?.remove();
+    }
+
     /* Smooth momentum scrolling */
     let lenis = null;
 
@@ -1546,32 +1589,21 @@
       };
 
       requestAnimationFrame(lenisFrame);
-
-      if (window.ScrollTrigger) {
-        lenis.on("scroll", ScrollTrigger.update);
-      }
+      if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener("click", event => {
         const selector = link.getAttribute("href");
         if (!selector || selector === "#") return;
-
         const target = document.querySelector(selector);
         if (!target) return;
-
         event.preventDefault();
 
         if (lenis) {
-          lenis.scrollTo(target, {
-            offset: -88,
-            duration: 1.2
-          });
+          lenis.scrollTo(target, { offset: -88, duration: 1.2 });
         } else {
-          target.scrollIntoView({
-            behavior: reduceMotion ? "auto" : "smooth",
-            block: "start"
-          });
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
         }
       });
     });
@@ -1623,8 +1655,8 @@
 
     if (!reduceMotion) setTimeout(animateRole, 1250);
 
-    /* Three.js data core */
-    const sceneContainer = document.getElementById("three-scene");
+    /* ===== Three.js data core — full-page fixed background ===== */
+    const sceneContainer = document.getElementById("bg-scene");
     let sceneScroll = 0;
 
     function createDotTexture() {
@@ -1644,50 +1676,30 @@
       if (!sceneContainer || !hasThree) return;
 
       let renderer;
-
       try {
-        renderer = new THREE.WebGLRenderer({
-          antialias: !smallScreen,
-          alpha: true,
-          powerPreference: "high-performance"
-        });
+        renderer = new THREE.WebGLRenderer({ antialias: !smallScreen, alpha: true, powerPreference: "high-performance" });
       } catch {
         return;
       }
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(
-        42,
-        sceneContainer.clientWidth / sceneContainer.clientHeight,
-        .1,
-        100
-      );
-
-      const baseCameraZ = smallScreen ? 7 : 6.2;
+      const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, .1, 100);
+      const baseCameraZ = smallScreen ? 8.4 : 6.6;
       camera.position.set(0, .2, baseCameraZ);
 
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, smallScreen ? 1.2 : 1.6));
-      renderer.setSize(sceneContainer.clientWidth, sceneContainer.clientHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, smallScreen ? 1.2 : 1.5));
+      renderer.setSize(innerWidth, innerHeight);
       sceneContainer.appendChild(renderer.domElement);
 
       const group = new THREE.Group();
-      group.position.x = smallScreen ? .35 : .8;
-      group.position.y = smallScreen ? -.05 : -.15;
+      /* sit the core to the right on desktop (behind the terminal column), centred on mobile */
+      group.position.x = smallScreen ? 0 : 1.9;
+      group.position.y = smallScreen ? .4 : -.1;
       scene.add(group);
 
       const palettes = {
-        dark: {
-          indigo: new THREE.Color("#7477FF"),
-          emerald: new THREE.Color("#18C992"),
-          lineOpacity: .17,
-          shellOpacity: .06
-        },
-        light: {
-          indigo: new THREE.Color("#4448C0"),
-          emerald: new THREE.Color("#078A66"),
-          lineOpacity: .22,
-          shellOpacity: .09
-        }
+        dark: { indigo: new THREE.Color("#7477FF"), emerald: new THREE.Color("#18C992"), lineOpacity: .17, shellOpacity: .06 },
+        light: { indigo: new THREE.Color("#4448C0"), emerald: new THREE.Color("#078A66"), lineOpacity: .22, shellOpacity: .09 }
       };
 
       const nodeCount = smallScreen ? 44 : 88;
@@ -1701,13 +1713,7 @@
         const radiusAtY = Math.sqrt(1 - y * y);
         const theta = goldenAngle * index;
         const radius = 1.72 + (Math.random() - .5) * .27;
-
-        const point = new THREE.Vector3(
-          Math.cos(theta) * radiusAtY,
-          y,
-          Math.sin(theta) * radiusAtY
-        ).multiplyScalar(radius);
-
+        const point = new THREE.Vector3(Math.cos(theta) * radiusAtY, y, Math.sin(theta) * radiusAtY).multiplyScalar(radius);
         nodeVectors.push(point);
         positions.set([point.x, point.y, point.z], index * 3);
       }
@@ -1718,14 +1724,9 @@
 
       const dotTexture = createDotTexture();
       const nodeMaterial = new THREE.PointsMaterial({
-        size: smallScreen ? .11 : .12,
-        map: dotTexture,
-        vertexColors: true,
-        transparent: true,
-        depthWrite: false,
-        opacity: .94
+        size: smallScreen ? .11 : .12, map: dotTexture, vertexColors: true,
+        transparent: true, depthWrite: false, opacity: .94
       });
-
       group.add(new THREE.Points(nodeGeometry, nodeMaterial));
 
       const linePairs = [];
@@ -1737,12 +1738,8 @@
           if (nodeVectors[first].distanceTo(nodeVectors[second]) < maximumDistance) {
             linePairs.push([first, second]);
             linePositions.push(
-              nodeVectors[first].x,
-              nodeVectors[first].y,
-              nodeVectors[first].z,
-              nodeVectors[second].x,
-              nodeVectors[second].y,
-              nodeVectors[second].z
+              nodeVectors[first].x, nodeVectors[first].y, nodeVectors[first].z,
+              nodeVectors[second].x, nodeVectors[second].y, nodeVectors[second].z
             );
           }
         }
@@ -1750,13 +1747,7 @@
 
       const lineGeometry = new THREE.BufferGeometry();
       lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
-
-      const lineMaterial = new THREE.LineBasicMaterial({
-        transparent: true,
-        opacity: .17,
-        depthWrite: false
-      });
-
+      const lineMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: .17, depthWrite: false });
       group.add(new THREE.LineSegments(lineGeometry, lineMaterial));
 
       const packetCount = smallScreen ? 7 : 15;
@@ -1769,62 +1760,21 @@
 
       const packetGeometry = new THREE.BufferGeometry();
       packetGeometry.setAttribute("position", new THREE.BufferAttribute(packetPositions, 3));
-
-      const packetMaterial = new THREE.PointsMaterial({
-        size: smallScreen ? .16 : .18,
-        map: dotTexture,
-        transparent: true,
-        depthWrite: false
-      });
-
+      const packetMaterial = new THREE.PointsMaterial({ size: smallScreen ? .16 : .18, map: dotTexture, transparent: true, depthWrite: false });
       group.add(new THREE.Points(packetGeometry, packetMaterial));
 
-      const shellMaterial = new THREE.MeshBasicMaterial({
-        wireframe: true,
-        transparent: true,
-        opacity: .06
-      });
-
-      const shell = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.95, 2),
-        shellMaterial
-      );
-
+      const shellMaterial = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: .06 });
+      const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.95, 2), shellMaterial);
       group.add(shell);
 
-      const coreMaterial = new THREE.MeshBasicMaterial({
-        wireframe: true,
-        transparent: true,
-        opacity: .38
-      });
-
-      const core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(.48, 1),
-        coreMaterial
-      );
-
+      const coreMaterial = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: .38 });
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.48, 1), coreMaterial);
       group.add(core);
 
-      const firstRingMaterial = new THREE.MeshBasicMaterial({
-        transparent: true,
-        opacity: .4
-      });
-
-      const secondRingMaterial = new THREE.MeshBasicMaterial({
-        transparent: true,
-        opacity: .3
-      });
-
-      const firstRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.35, .006, 6, 180),
-        firstRingMaterial
-      );
-
-      const secondRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.58, .004, 6, 180),
-        secondRingMaterial
-      );
-
+      const firstRingMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: .4 });
+      const secondRingMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: .3 });
+      const firstRing = new THREE.Mesh(new THREE.TorusGeometry(2.35, .006, 6, 180), firstRingMaterial);
+      const secondRing = new THREE.Mesh(new THREE.TorusGeometry(2.58, .004, 6, 180), secondRingMaterial);
       firstRing.rotation.x = Math.PI * .42;
       secondRing.rotation.x = Math.PI * .58;
       secondRing.rotation.y = Math.PI * .18;
@@ -1857,19 +1807,12 @@
         renderer.render(scene, camera);
       };
 
+      /* background has pointer-events:none, so track the pointer on the window */
       const pointer = { x: 0, y: 0 };
-      const heroVisual = document.getElementById("heroVisual");
-
-      heroVisual.addEventListener("pointermove", event => {
-        const bounds = heroVisual.getBoundingClientRect();
-        pointer.x = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
-        pointer.y = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
-      });
-
-      heroVisual.addEventListener("pointerleave", () => {
-        pointer.x = 0;
-        pointer.y = 0;
-      });
+      addEventListener("pointermove", event => {
+        pointer.x = (event.clientX / innerWidth - .5) * 2;
+        pointer.y = (event.clientY / innerHeight - .5) * 2;
+      }, { passive: true });
 
       const clock = new THREE.Clock();
       let running = false;
@@ -1878,19 +1821,12 @@
 
       function renderFrame() {
         const elapsed = clock.getElapsedTime();
-
         ambientRotation += .0018;
 
-        group.rotation.y += (
-          ambientRotation + pointer.x * .32 + sceneScroll * 1.15 - group.rotation.y
-        ) * .04;
-
-        group.rotation.x += (
-          -pointer.y * .2 + Math.sin(elapsed * .35) * .07 - group.rotation.x
-        ) * .04;
-
+        group.rotation.y += (ambientRotation + pointer.x * .32 + sceneScroll * 1.15 - group.rotation.y) * .04;
+        group.rotation.x += (-pointer.y * .2 + Math.sin(elapsed * .35) * .07 - group.rotation.x) * .04;
         group.rotation.z = sceneScroll * Math.PI * .25;
-        group.scale.setScalar(1 - sceneScroll * .18);
+        group.scale.setScalar(1 - sceneScroll * .15);
         camera.position.z = baseCameraZ + sceneScroll * 1.2;
 
         shell.rotation.x = elapsed * .045;
@@ -1903,15 +1839,12 @@
 
         packets.forEach((packet, index) => {
           packet.progress += packet.speed;
-
           if (packet.progress >= 1) {
             packet.progress = 0;
             packet.pair = linePairs[Math.floor(Math.random() * linePairs.length)] || packet.pair;
           }
-
           const start = nodeVectors[packet.pair[0]];
           const end = nodeVectors[packet.pair[1]];
-
           packetPositions[index * 3] = start.x + (end.x - start.x) * packet.progress;
           packetPositions[index * 3 + 1] = start.y + (end.y - start.y) * packet.progress;
           packetPositions[index * 3 + 2] = start.z + (end.z - start.z) * packet.progress;
@@ -1938,29 +1871,19 @@
         cancelAnimationFrame(frameId);
       }
 
-      new IntersectionObserver(entries => {
-        entries[0].isIntersecting && !document.hidden ? startScene() : stopScene();
-      }, { threshold: .01 }).observe(sceneContainer);
-
       document.addEventListener("visibilitychange", () => {
         document.hidden ? stopScene() : startScene();
       });
 
-      new ResizeObserver(() => {
-        const width = sceneContainer.clientWidth;
-        const height = sceneContainer.clientHeight;
-        if (!width || !height) return;
-
-        camera.aspect = width / height;
+      addEventListener("resize", () => {
+        camera.aspect = innerWidth / innerHeight;
         camera.updateProjectionMatrix();
-        renderer.setSize(width, height);
-        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, smallScreen ? 1.2 : 1.6));
+        renderer.setSize(innerWidth, innerHeight);
         renderer.render(scene, camera);
-      }).observe(sceneContainer);
+      });
 
       updateSceneTheme(root.dataset.theme);
-
-      if (reduceMotion) renderFrame();
+      reduceMotion ? renderFrame() : startScene();
     }
 
     initialiseScene();
@@ -1976,126 +1899,49 @@
         onUpdate: self => { sceneScroll = self.progress; }
       });
 
-      gsap.to("#heroVisual", {
-        yPercent: 7,
-        opacity: .48,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: .8
-        }
-      });
-
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       intro
-        .from("#heroCopy > *", {
-          y: 28,
-          opacity: 0,
-          filter: "blur(7px)",
-          duration: .9,
-          stagger: .09
-        })
-        .from("#heroVisual", {
-          scale: .94,
-          opacity: 0,
-          duration: 1.1
-        }, "-=.78")
-        .from(".terminal", {
-          x: -28,
-          opacity: 0,
-          duration: .8
-        }, "-=.65");
+        .from("#heroCopy", { y: 24, opacity: 0, duration: .8 })
+        .from("#heroCopy > *", { y: 22, opacity: 0, filter: "blur(6px)", duration: .8, stagger: .08 }, "-=.55")
+        .from("#heroVisual .terminal", { x: 32, opacity: 0, duration: .85 }, "-=.7")
+        .from(".hero-visual-note", { y: 10, opacity: 0, duration: .5 }, "-=.4");
 
       gsap.utils.toArray(".section-head").forEach(header => {
         gsap.from(header.children, {
-          y: 30,
-          opacity: 0,
-          filter: "blur(7px)",
-          duration: .85,
-          stagger: .11,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: header,
-            start: "top 86%",
-            once: true
-          }
+          y: 30, opacity: 0, filter: "blur(7px)", duration: .85, stagger: .11, ease: "power3.out",
+          scrollTrigger: { trigger: header, start: "top 86%", once: true }
         });
       });
 
       gsap.utils.toArray(".experience-card").forEach((card, index) => {
         gsap.from(card, {
-          x: index % 2 ? 45 : -45,
-          opacity: 0,
-          duration: .85,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 88%",
-            once: true
-          }
+          x: index % 2 ? 45 : -45, opacity: 0, duration: .85, ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 88%", once: true }
         });
       });
 
       gsap.from(".filter", {
-        y: 13,
-        opacity: 0,
-        duration: .5,
-        stagger: .06,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".filters",
-          start: "top 90%",
-          once: true
-        }
+        y: 13, opacity: 0, duration: .5, stagger: .06, ease: "power2.out",
+        scrollTrigger: { trigger: ".filters", start: "top 90%", once: true }
       });
 
       gsap.utils.toArray(".project").forEach((card, index) => {
         gsap.from(card, {
-          y: 54,
-          rotateX: 8,
-          opacity: 0,
-          duration: .85,
-          delay: (index % 2) * .08,
-          ease: "power3.out",
+          y: 54, rotateX: 8, opacity: 0, duration: .85, delay: (index % 2) * .08, ease: "power3.out",
           clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 91%",
-            once: true
-          }
+          scrollTrigger: { trigger: card, start: "top 91%", once: true }
         });
       });
 
       gsap.from(".publication", {
-        x: -35,
-        opacity: 0,
-        duration: .72,
-        stagger: .09,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".publication-list",
-          start: "top 83%",
-          once: true
-        }
+        x: -35, opacity: 0, duration: .72, stagger: .09, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: ".publication-list", start: "top 83%", once: true }
       });
 
       gsap.from(".credential", {
-        y: 34,
-        scale: .97,
-        opacity: 0,
-        duration: .75,
-        stagger: .1,
-        ease: "back.out(1.35)",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: ".credential-grid",
-          start: "top 87%",
-          once: true
-        }
+        y: 34, scale: .97, opacity: 0, duration: .75, stagger: .1, ease: "back.out(1.35)", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: ".credential-grid", start: "top 87%", once: true }
       });
     }
 
@@ -2110,41 +1956,28 @@
 
     document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
 
-    /* References — staggered scroll reveal (100ms / 200ms / 300ms) */
-    const referenceCards = [...document.querySelectorAll(".reference-card")];
-    const referenceDelays = [100, 200, 300];
-
-    const referenceObserver = new IntersectionObserver((entries, observer) => {
+    /* References — staggered scroll reveal (100 / 200 / 300 ms delays) */
+    const referenceObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-
-        const card = entry.target;
-        const delay = reduceMotion ? 0 : referenceDelays[Math.min(referenceCards.indexOf(card), 2)];
-
-        setTimeout(() => card.classList.add("visible"), delay);
-        observer.unobserve(card);
+        entry.target.classList.add("visible");
+        referenceObserver.unobserve(entry.target);
       });
-    }, { threshold: .15, rootMargin: "0px 0px -36px 0px" });
+    }, { threshold: .12 });
 
-    referenceCards.forEach(card => referenceObserver.observe(card));
+    document.querySelectorAll(".reference-cell").forEach(cell => referenceObserver.observe(cell));
 
     /* Counters */
     function formatCounter(value, target, suffix) {
-      const number = target >= 1000
-        ? Math.round(value).toLocaleString("en-US")
-        : Math.round(value);
-
+      const number = target >= 1000 ? Math.round(value).toLocaleString("en-US") : Math.round(value);
       return number + suffix;
     }
 
     function animateCounter(counter) {
       if (counter.dataset.animated === "true") return;
-
       const target = Number(counter.dataset.target);
       const suffix = counter.dataset.suffix || "";
-
       if (!target) return;
-
       counter.dataset.animated = "true";
 
       if (reduceMotion) {
@@ -2154,26 +1987,21 @@
 
       if (hasGsap) {
         const state = { value: 0 };
-
         gsap.to(state, {
           value: target,
           duration: target > 100 ? 1.7 : 1.25,
           ease: "power2.out",
-          onUpdate: () => {
-            counter.textContent = formatCounter(state.value, target, suffix);
-          }
+          onUpdate: () => { counter.textContent = formatCounter(state.value, target, suffix); }
         });
       } else {
         const startTime = performance.now();
         const duration = 1400;
-
         const step = now => {
           const progress = Math.min(1, (now - startTime) / duration);
           const eased = 1 - Math.pow(1 - progress, 3);
           counter.textContent = formatCounter(target * eased, target, suffix);
           if (progress < 1) requestAnimationFrame(step);
         };
-
         requestAnimationFrame(step);
       }
     }
@@ -2190,7 +2018,6 @@
 
     /* Project visual generation */
     const attentionGrid = document.getElementById("attentionGrid");
-
     if (attentionGrid) {
       for (let index = 0; index < 40; index++) {
         const cell = document.createElement("i");
@@ -2201,17 +2028,8 @@
     }
 
     const orbitField = document.getElementById("orbitField");
-
     if (orbitField) {
-      const orbitColours = [
-        "var(--emerald)",
-        "var(--indigo)",
-        "var(--amber)",
-        "var(--emerald)",
-        "var(--indigo)",
-        "var(--emerald)"
-      ];
-
+      const orbitColours = ["var(--emerald)", "var(--indigo)", "var(--amber)", "var(--emerald)", "var(--indigo)", "var(--emerald)"];
       [30, 52, 77, 42, 68, 86].forEach((radius, index) => {
         const dot = document.createElement("i");
         dot.className = "orbit-dot";
@@ -2235,27 +2053,13 @@
       menuButton.setAttribute("aria-expanded", String(open));
       menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       mobileMenu.setAttribute("aria-hidden", String(!open));
-
-      if (lenis) {
-        open ? lenis.stop() : lenis.start();
-      }
+      if (lenis) open ? lenis.stop() : lenis.start();
     }
 
-    menuButton.addEventListener("click", () => {
-      setMenu(!mobileMenu.classList.contains("open"));
-    });
-
-    mobileMenu.addEventListener("click", event => {
-      if (event.target === mobileMenu) setMenu(false);
-    });
-
-    document.querySelectorAll(".mobile-links a").forEach(link => {
-      link.addEventListener("click", () => setMenu(false));
-    });
-
-    addEventListener("keydown", event => {
-      if (event.key === "Escape") setMenu(false);
-    });
+    menuButton.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("open")));
+    mobileMenu.addEventListener("click", event => { if (event.target === mobileMenu) setMenu(false); });
+    document.querySelectorAll(".mobile-links a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+    addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
 
     /* Active navigation indicator */
     const navLinks = [...document.querySelectorAll(".nav-links a")];
@@ -2266,7 +2070,6 @@
         navIndicator.style.opacity = "0";
         return;
       }
-
       navIndicator.style.opacity = "1";
       navIndicator.style.width = `${link.offsetWidth}px`;
       navIndicator.style.transform = `translateX(${link.offsetLeft}px)`;
@@ -2275,31 +2078,24 @@
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-
         let activeLink = null;
-
         navLinks.forEach(link => {
           const matches = link.hash === `#${entry.target.id}`;
           link.classList.toggle("active", matches);
           if (matches) activeLink = link;
         });
-
         moveNavIndicator(activeLink);
       });
     }, { rootMargin: "-34% 0px -56%" });
 
-    document.querySelectorAll("main section[id]").forEach(section => {
-      sectionObserver.observe(section);
-    });
+    document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
+    addEventListener("resize", () => moveNavIndicator(document.querySelector(".nav-links a.active")));
 
-    addEventListener("resize", () => {
-      moveNavIndicator(document.querySelector(".nav-links a.active"));
-    });
-
-    /* Scroll progress and timeline */
+    /* Scroll progress, background label and timeline */
     const progressBar = document.getElementById("scrollProgress");
     const nav = document.getElementById("nav");
     const timeline = document.getElementById("timeline");
+    const sceneTag = document.querySelector(".bg-scene-tag");
 
     function updateScrollInterface() {
       const maximumScroll = document.documentElement.scrollHeight - innerHeight;
@@ -2308,13 +2104,12 @@
       progressBar.style.width = `${progress}%`;
       nav.classList.toggle("lifted", scrollY > 30);
 
+      /* label belongs to the home view only; fade it as the hero scrolls away */
+      if (sceneTag) sceneTag.style.opacity = String(Math.max(0, .75 - scrollY / (innerHeight * .6)));
+
       if (timeline) {
         const bounds = timeline.getBoundingClientRect();
-        const timelineProgress = Math.max(
-          0,
-          Math.min(100, ((innerHeight * .65 - bounds.top) / bounds.height) * 100)
-        );
-
+        const timelineProgress = Math.max(0, Math.min(100, ((innerHeight * .65 - bounds.top) / bounds.height) * 100));
         timeline.style.setProperty("--progress", `${timelineProgress}%`);
       }
     }
@@ -2340,10 +2135,7 @@
           const y = (event.clientY - bounds.top - bounds.height / 2) * .18;
           element.style.transform = `translate(${x}px,${y}px)`;
         });
-
-        element.addEventListener("pointerleave", () => {
-          element.style.transform = "";
-        });
+        element.addEventListener("pointerleave", () => { element.style.transform = ""; });
       });
     }
 
@@ -2356,10 +2148,7 @@
           item.classList.remove("active");
           item.setAttribute("aria-selected", "false");
         });
-
-        document.querySelectorAll(".evidence-panel").forEach(panel => {
-          panel.classList.remove("active");
-        });
+        document.querySelectorAll(".evidence-panel").forEach(panel => panel.classList.remove("active"));
 
         tab.classList.add("active");
         tab.setAttribute("aria-selected", "true");
@@ -2368,22 +2157,9 @@
         panel.classList.add("active");
 
         if (hasGsap && !reduceMotion) {
-          gsap.fromTo(
-            panel.children,
-            {
-              y: 18,
-              opacity: 0,
-              filter: "blur(6px)"
-            },
-            {
-              y: 0,
-              opacity: 1,
-              filter: "blur(0px)",
-              duration: .55,
-              stagger: .06,
-              ease: "power3.out",
-              clearProps: "filter"
-            }
+          gsap.fromTo(panel.children,
+            { y: 18, opacity: 0, filter: "blur(6px)" },
+            { y: 0, opacity: 1, filter: "blur(0px)", duration: .55, stagger: .06, ease: "power3.out", clearProps: "filter" }
           );
         }
 
@@ -2399,39 +2175,22 @@
 
     document.querySelectorAll(".filter").forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll(".filter").forEach(item => {
-          item.classList.remove("active");
-        });
-
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
 
         const filter = button.dataset.filter;
         const visibleProjects = [];
 
         projects.forEach(project => {
-          const categories = project.dataset.category.split(" ");
-          const matches = filter === "all" || categories.includes(filter);
+          const matches = filter === "all" || project.dataset.category.split(" ").includes(filter);
           project.classList.toggle("hidden", !matches);
           if (matches) visibleProjects.push(project);
         });
 
         if (hasGsap && !reduceMotion) {
-          gsap.fromTo(
-            visibleProjects,
-            {
-              y: 22,
-              scale: .975,
-              opacity: 0
-            },
-            {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: .52,
-              stagger: .06,
-              ease: "power3.out",
-              clearProps: "transform,opacity"
-            }
+          gsap.fromTo(visibleProjects,
+            { y: 22, scale: .975, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: .52, stagger: .06, ease: "power3.out", clearProps: "transform,opacity" }
           );
         }
 
@@ -2442,29 +2201,20 @@
     /* Eased project-card tilt */
     if (finePointer && !reduceMotion) {
       projects.forEach(card => {
-        let targetX = 0;
-        let targetY = 0;
-        let currentX = 0;
-        let currentY = 0;
+        let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
         let frame = null;
         let hovering = false;
 
         function animateTilt() {
           currentX += (targetX - currentX) * .1;
           currentY += (targetY - currentY) * .1;
-
           card.style.transform = `perspective(950px) rotateX(${currentX}deg) rotateY(${currentY}deg)`;
 
-          if (
-            !hovering &&
-            Math.abs(currentX) < .02 &&
-            Math.abs(currentY) < .02
-          ) {
+          if (!hovering && Math.abs(currentX) < .02 && Math.abs(currentY) < .02) {
             card.style.transform = "";
             frame = null;
             return;
           }
-
           frame = requestAnimationFrame(animateTilt);
         }
 
@@ -2475,14 +2225,8 @@
 
         card.addEventListener("pointermove", event => {
           const bounds = card.getBoundingClientRect();
-
-          targetX = -(
-            (event.clientY - bounds.top) / bounds.height - .5
-          ) * 5;
-
-          targetY = (
-            (event.clientX - bounds.left) / bounds.width - .5
-          ) * 6;
+          targetX = -((event.clientY - bounds.top) / bounds.height - .5) * 5;
+          targetY = ((event.clientX - bounds.left) / bounds.width - .5) * 6;
         });
 
         card.addEventListener("pointerleave", () => {
@@ -2496,38 +2240,25 @@
 
     /* Education timeline */
     const timelineObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle("visible", entry.isIntersecting);
-      });
+      entries.forEach(entry => entry.target.classList.toggle("visible", entry.isIntersecting));
     }, { threshold: .4 });
 
-    document.querySelectorAll(".timeline-item").forEach(item => {
-      timelineObserver.observe(item);
-    });
+    document.querySelectorAll(".timeline-item").forEach(item => timelineObserver.observe(item));
 
     document.querySelectorAll(".expand").forEach(button => {
       button.dataset.closedLabel = button.textContent;
-
       button.addEventListener("click", () => {
         const card = button.closest(".timeline-card");
         const open = card.classList.toggle("open");
-
         button.setAttribute("aria-expanded", String(open));
         button.textContent = open ? "Hide details −" : button.dataset.closedLabel;
-
-        if (window.ScrollTrigger) {
-          setTimeout(() => ScrollTrigger.refresh(), 460);
-        }
+        if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 460);
       });
     });
 
     /* Dhaka time */
     const timeFormatter = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Dhaka",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
+      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
     });
 
     function updateDhakaTime() {
@@ -2547,9 +2278,7 @@
       toast.innerHTML = `<i class="toast-dot" aria-hidden="true"></i><span></span>`;
       toast.querySelector("span").textContent = message;
       toastStack.appendChild(toast);
-
       requestAnimationFrame(() => toast.classList.add("show"));
-
       setTimeout(() => {
         toast.classList.remove("show");
         setTimeout(() => toast.remove(), 400);
@@ -2559,7 +2288,6 @@
     /* Clipboard */
     document.getElementById("copyEmail").addEventListener("click", async () => {
       const email = "jtansiv@gmail.com";
-
       try {
         await navigator.clipboard.writeText(email);
         showToast("Email address copied to your clipboard.", "success");
@@ -2571,14 +2299,9 @@
         helper.style.left = "-9999px";
         document.body.appendChild(helper);
         helper.select();
-
         const copied = document.execCommand && document.execCommand("copy");
         helper.remove();
-
-        showToast(
-          copied ? "Email address copied to your clipboard." : `Email: ${email}`,
-          copied ? "success" : "info"
-        );
+        showToast(copied ? "Email address copied to your clipboard." : `Email: ${email}`, copied ? "success" : "info");
       }
     });
 
@@ -2598,9 +2321,7 @@
       email: input => {
         const value = input.value.trim();
         if (!value) return "Please enter your email address.";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value)) {
-          return "Enter a valid email address.";
-        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value)) return "Enter a valid email address.";
         return "";
       },
       subject: input => {
@@ -2617,30 +2338,23 @@
       }
     };
 
-    function validateField(input, displayState = true) {
+    const successMessages = {
+      name: "Name looks good.",
+      email: "Email address is valid.",
+      subject: "Subject added.",
+      message: "Message is ready."
+    };
+
+    function validateField(input) {
       const field = input.closest(".field");
       const fieldName = field.dataset.field;
       const hint = field.querySelector(".field-hint");
       const error = validationRules[fieldName](input);
 
-      if (!displayState) return !error;
-
       field.classList.toggle("valid", !error);
       field.classList.toggle("invalid", Boolean(error));
       input.setAttribute("aria-invalid", String(Boolean(error)));
-
-      if (error) {
-        hint.textContent = error;
-      } else {
-        const successMessages = {
-          name: "Name looks good.",
-          email: "Email address is valid.",
-          subject: "Subject added.",
-          message: "Message is ready."
-        };
-
-        hint.textContent = successMessages[fieldName];
-      }
+      hint.textContent = error || successMessages[fieldName];
 
       return !error;
     }
@@ -2650,7 +2364,6 @@
         touchedFields.add(input);
         validateField(input);
       });
-
       input.addEventListener("input", () => {
         if (touchedFields.has(input)) validateField(input);
       });
@@ -2658,12 +2371,9 @@
 
     contactForm.addEventListener("submit", event => {
       event.preventDefault();
-
       formInputs.forEach(input => touchedFields.add(input));
 
-      const valid = formInputs
-        .map(input => validateField(input))
-        .every(Boolean);
+      const valid = formInputs.map(input => validateField(input)).every(Boolean);
 
       if (!valid) {
         const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
@@ -2682,19 +2392,14 @@
       const message = document.getElementById("message").value.trim();
 
       const emailSubject = encodeURIComponent(`${subject} — enquiry from ${name}`);
-      const emailBody = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\n${message}`
-      );
+      const emailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
 
       setTimeout(() => {
         submitButton.classList.remove("loading");
         submitButton.disabled = false;
         submitButton.setAttribute("aria-busy", "false");
-
         showToast("Your message is ready in your email application.", "success");
-
-        window.location.href =
-          `mailto:jtansiv@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+        window.location.href = `mailto:jtansiv@gmail.com?subject=${emailSubject}&body=${emailBody}`;
       }, 750);
     });
 
