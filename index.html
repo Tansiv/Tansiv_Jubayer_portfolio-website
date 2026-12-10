@@ -60,7 +60,6 @@
       background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     body.menu-open{overflow:hidden}
-    #smooth-wrapper{position:relative}
     a{color:inherit;text-decoration:none}
     button,input,textarea{font:inherit}
     button{color:inherit}
@@ -171,9 +170,6 @@
     .nav-links a:hover,.nav-links a.active{color:var(--text)}
     .nav-actions{display:flex;align-items:center;gap:7px}
     .nav-cv{display:inline-flex}
-    .availability{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 .65rem/1 var(--mono)}
-    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 5px var(--emerald-soft);animation:pulse 2s infinite}
-    @keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
     .icon-button{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);cursor:pointer;transition:transform .35s var(--ease),border-color .25s,background .25s}
     .icon-button:hover{transform:translateY(-2px) rotate(6deg);border-color:var(--indigo);background:var(--indigo-soft)}
     .theme-icon-sun,.theme-icon-moon{grid-area:1/1;transition:opacity .3s,transform .45s var(--ease)}
@@ -195,6 +191,7 @@
     .mobile-menu.open .mobile-links a:nth-child(6){animation-delay:.24s}
     .mobile-menu.open .mobile-links a:nth-child(7){animation-delay:.28s}
     .mobile-menu.open .mobile-links a:nth-child(8){animation-delay:.32s}
+    .mobile-menu.open .mobile-links a:nth-child(9){animation-delay:.36s}
     @keyframes menuLink{to{opacity:1;transform:none}}
     .mobile-cv{margin-top:14px}
 
@@ -425,6 +422,45 @@
     .credential p{color:var(--muted);font-size:.81rem}
     .credential a{display:inline-block;margin-top:9px;color:var(--indigo);font:600 .71rem var(--mono)}
 
+    /* ===== References — new section ===== */
+    .reference-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;align-items:stretch}
+    .reference-card{
+      display:flex;flex-direction:column;padding:26px;
+      opacity:0;transform:translateY(28px);
+      transition:opacity .6s var(--ease),transform .6s var(--ease),background .35s,border-color .3s,box-shadow .4s;
+    }
+    .reference-card.visible{
+      opacity:1;transform:none;
+      transition:opacity .6s var(--ease),transform .45s var(--ease),background .35s,border-color .3s,box-shadow .4s;
+    }
+    .reference-card:hover{
+      transform:translateY(-6px);
+      border-color:color-mix(in srgb,var(--indigo) 42%,transparent);
+      box-shadow:0 32px 68px -30px color-mix(in srgb,var(--indigo) 50%,transparent);
+    }
+    .reference-head{display:flex;align-items:center;gap:14px}
+    .reference-avatar{
+      flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+      border:1px solid var(--line-strong);color:#fff;font:700 .95rem var(--display);
+      background:linear-gradient(135deg,var(--indigo),var(--emerald));
+      transition:transform .45s var(--ease);
+    }
+    .reference-card:hover .reference-avatar{transform:scale(1.08) rotate(-4deg)}
+    .reference-name{margin:0;font-size:1.05rem;line-height:1.25}
+    .reference-role{display:block;margin-top:4px;color:var(--emerald);font-size:.74rem;line-height:1.45}
+    .reference-quote{
+      margin:20px 0 0;padding:0 0 0 16px;
+      border-left:2px solid color-mix(in srgb,var(--emerald) 45%,transparent);
+    }
+    .reference-quote::before{content:"\201C";display:block;margin-bottom:7px;color:var(--quiet);font:700 1.7rem/.5 var(--display)}
+    .reference-quote p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.7}
+    .reference-contact{display:grid;gap:8px;margin-top:auto;padding-top:20px}
+    .reference-link{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;transition:color .25s,transform .3s var(--ease)}
+    .reference-link:hover{color:var(--text);transform:translateX(4px)}
+    .reference-link svg{width:15px;height:15px;flex:none;color:var(--quiet);transition:color .25s}
+    .reference-link:hover svg{color:var(--emerald)}
+    .reference-card .button{width:100%;margin-top:14px}
+
     /* ===== Contact — redesigned ===== */
     .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:19px}
     .contact-copy{padding:36px;display:flex;flex-direction:column}
@@ -480,24 +516,28 @@
     .reveal{opacity:0;transform:translateY(25px) scale(.992);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:var(--delay,0ms)}
     .reveal.visible{opacity:1;transform:none}
 
-    @media(max-width:1000px){
+    /* Navigation collapses earlier so eight links never overflow the pill */
+    @media(max-width:1100px){
       .nav-links,.nav-indicator{display:none}
       .menu-button{display:grid}
+    }
+    @media(max-width:1000px){
       .hero-grid{grid-template-columns:1fr}
       .hero-visual{min-height:440px}
       .profile-grid{grid-template-columns:1fr}
       .project-grid,.contact-grid{grid-template-columns:1fr}
       .credential-grid{grid-template-columns:1fr 1fr}
+      .reference-grid{grid-template-columns:1fr 1fr}
       .experience-card{grid-template-columns:180px 1fr}
       .section-head{align-items:flex-start;flex-direction:column}
     }
     @media(max-width:760px){
-      .availability{display:none}
       .evidence-shell{grid-template-columns:1fr;min-height:0}
       .evidence-nav{border-right:0;border-bottom:1px solid var(--line)}
       .evidence-tabs{display:flex;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
       .evidence-tab{width:auto;min-width:max-content;gap:16px}
       .evidence-kpis{grid-template-columns:1fr}
+      .reference-grid{grid-template-columns:1fr}
       .field-row{grid-template-columns:1fr}
     }
     @media(max-width:650px){
@@ -560,6 +600,9 @@
       .publication h3{font-size:.95rem}
       .credential-grid{grid-template-columns:1fr;gap:12px}
       .credential{padding:17px}
+      .reference-card{padding:18px}
+      .reference-head{gap:12px}
+      .reference-quote{margin-top:16px}
       .timeline-item{padding-left:42px;margin-bottom:12px}
       .timeline::before{left:9px}
       .timeline-dot{left:1px;width:15px;height:15px;top:24px}
@@ -583,6 +626,7 @@
       html{scroll-behavior:auto}
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
       .reveal{opacity:1;transform:none}
+      .reference-card{opacity:1;transform:none}
       .brand-mark .trace{stroke-dashoffset:0}
       .brand-mark .node{opacity:1}
     }
@@ -617,14 +661,13 @@
       <a href="#projects">Projects</a>
       <a href="#publications">Research</a>
       <a href="#education">Education</a>
+      <a href="#references">References</a>
       <a href="#contact">Contact</a>
     </div>
 
     <div class="nav-actions">
-      <div class="availability"><i class="status-dot" aria-hidden="true"></i><span>Open to opportunities</span></div>
-
       <span class="nav-cv">
-        <a class="button primary small" id="navCvButton" href="assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf" aria-label="Download CV as PDF">
+        <a class="button primary small" id="navCvButton" href="./assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf" aria-label="Download CV as PDF">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           <span class="cv-label">Download CV</span>
         </a>
@@ -654,8 +697,9 @@
       <a href="#projects">Projects</a>
       <a href="#publications">Research</a>
       <a href="#education">Education</a>
+      <a href="#references">References</a>
       <a href="#contact">Contact</a>
-      <a class="button primary mobile-cv" href="assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">Download CV</a>
+      <a class="button primary mobile-cv" href="./assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">Download CV</a>
     </div>
   </div>
 
@@ -666,7 +710,7 @@
           <div class="hero-top-row">
             <div class="hero-photo">
               <span class="hero-photo-ring" aria-hidden="true"></span>
-              <img src="assets/my_photo.png" alt="Portrait of Tansiv Jubayer" loading="eager" onerror="this.closest('.hero-photo').style.background='linear-gradient(135deg,var(--indigo),var(--emerald))'; this.style.display='none'; this.closest('.hero-photo').insertAdjacentHTML('beforeend','<span style=\'position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:700\'>TJ</span>')">
+              <img src="./assets/my_photo.png" alt="Portrait of Tansiv Jubayer" loading="eager" onerror="this.closest('.hero-photo').style.background='linear-gradient(135deg,var(--indigo),var(--emerald))'; this.style.display='none'; this.closest('.hero-photo').insertAdjacentHTML('beforeend','<span style=\'position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:700\'>TJ</span>')">
             </div>
             <div class="hero-kicker">
               <div class="hero-kicker-pills">
@@ -693,7 +737,7 @@
               View selected work
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="button secondary magnetic" href="assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">
+            <a class="button secondary magnetic" href="./assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">
               Download CV
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             </a>
@@ -805,15 +849,15 @@
             <h3>Capability map</h3>
             <p>Select an area to see related outcomes, scale and source work.</p>
             <div class="evidence-tabs" role="tablist" aria-label="Evidence categories">
-              <button class="evidence-tab active" type="button" data-evidence="forecasting" role="tab" aria-selected="true">Forecasting <span>01</span></button>
-              <button class="evidence-tab" type="button" data-evidence="vision" role="tab" aria-selected="false">Computer vision <span>02</span></button>
-              <button class="evidence-tab" type="button" data-evidence="analytics" role="tab" aria-selected="false">Analytics <span>03</span></button>
-              <button class="evidence-tab" type="button" data-evidence="engineering" role="tab" aria-selected="false">Engineering <span>04</span></button>
+              <button class="evidence-tab active" type="button" data-evidence="forecasting" role="tab" id="tab-forecasting" aria-controls="forecasting" aria-selected="true">Forecasting <span>01</span></button>
+              <button class="evidence-tab" type="button" data-evidence="vision" role="tab" id="tab-vision" aria-controls="vision" aria-selected="false">Computer vision <span>02</span></button>
+              <button class="evidence-tab" type="button" data-evidence="analytics" role="tab" id="tab-analytics" aria-controls="analytics" aria-selected="false">Analytics <span>03</span></button>
+              <button class="evidence-tab" type="button" data-evidence="engineering" role="tab" id="tab-engineering" aria-controls="engineering" aria-selected="false">Engineering <span>04</span></button>
             </div>
           </aside>
 
           <div class="evidence-main">
-            <article class="evidence-panel active" id="forecasting">
+            <article class="evidence-panel active" id="forecasting" role="tabpanel" aria-labelledby="tab-forecasting">
               <span class="pill green">Time-series machine learning</span>
               <h3>Energy-demand forecasting across Bangladesh</h3>
               <p>Developed an end-to-end LSTM-XGBoost workflow with engineered temporal features and a structured ETL process.</p>
@@ -833,12 +877,12 @@
               </div>
             </article>
 
-            <article class="evidence-panel" id="vision">
+            <article class="evidence-panel" id="vision" role="tabpanel" aria-labelledby="tab-vision">
               <span class="pill indigo">Deep learning & image classification</span>
               <h3>Agricultural and medicinal-plant vision models</h3>
               <p>Applied transfer learning, augmentation and transformer architectures to visually complex agricultural datasets.</p>
               <div class="evidence-kpis">
-                <div class="evidence-kpi"><b class="counter" data-target="5000" data-suffix="+">5,000+</b><span>agricultural images</span></div>
+                <div class="evidence-kpi><b class="counter" data-target="5000" data-suffix="+">5,000+</b><span>agricultural images</span></div>
                 <div class="evidence-kpi"><b class="counter" data-target="92" data-suffix="%">92%</b><span>leaf-disease classification accuracy</span></div>
                 <div class="evidence-kpi"><b>10–12%</b><span>precision gain over CNN baselines</span></div>
               </div>
@@ -853,7 +897,7 @@
               </div>
             </article>
 
-            <article class="evidence-panel" id="analytics">
+            <article class="evidence-panel" id="analytics" role="tabpanel" aria-labelledby="tab-analytics">
               <span class="pill green">Behavioural & retail analytics</span>
               <h3>Segmentation and exploratory analysis at useful scale</h3>
               <p>Converted customer and transaction records into interpretable clusters and measurable commercial relationships.</p>
@@ -873,7 +917,7 @@
               </div>
             </article>
 
-            <article class="evidence-panel" id="engineering">
+            <article class="evidence-panel" id="engineering" role="tabpanel" aria-labelledby="tab-engineering">
               <span class="pill indigo">Software & automation</span>
               <h3>Data work supported by practical engineering</h3>
               <p>Built full-stack applications, role-based access controls and business workflows alongside data and ML projects.</p>
@@ -1239,11 +1283,116 @@
       </div>
     </section>
 
+    <!-- ===== References — inserted directly above the contact section ===== -->
+    <section class="section" id="references" aria-labelledby="referencesTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">08 · References</div>
+            <h2 id="referencesTitle">Recommended by<br><span class="gradient">academic leaders.</span></h2>
+          </div>
+          <p class="lead">Referees from East West University who supervised my thesis and taught my core AI and machine-learning coursework.</p>
+        </div>
+
+        <div class="reference-grid">
+          <article class="reference-card glass spotlight">
+            <div class="reference-head">
+              <span class="reference-avatar" aria-hidden="true">MI</span>
+              <div>
+                <h3 class="reference-name">Dr. Maheen Islam</h3>
+                <span class="reference-role">Chairperson and Associate Professor</span>
+              </div>
+            </div>
+
+            <blockquote class="reference-quote">
+              <p>I have known him through his undergraduate studies and thesis. He is conscientious, reasons clearly, and works well both independently and with others. I strongly recommend him.</p>
+            </blockquote>
+
+            <div class="reference-contact">
+              <a class="reference-link" href="mailto:maheen@ewubd.edu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                maheen@ewubd.edu
+              </a>
+              <a class="reference-link" href="tel:+8809666775577">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                (+880) 9666775577
+              </a>
+            </div>
+
+            <a class="button secondary small" href="https://drive.google.com/file/d/17jSxRquBRe4JRX7Dsqa89aR2wETCckah/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Maheen Islam’s recommendation letter (opens in a new tab)">
+              View Recommendation Letter
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </article>
+
+          <article class="reference-card glass spotlight">
+            <div class="reference-head">
+              <span class="reference-avatar" aria-hidden="true">AR</span>
+              <div>
+                <h3 class="reference-name">Dr. Ahmed Wasif Reza</h3>
+                <span class="reference-role">Professor and Dean, Faculty of Sciences and Engineering</span>
+              </div>
+            </div>
+
+            <blockquote class="reference-quote">
+              <p>I taught him in Digital Image Processing. He is dedicated, persistent, and eager to learn. I strongly recommend him for admission to the MSc program.</p>
+            </blockquote>
+
+            <div class="reference-contact">
+              <a class="reference-link" href="mailto:wasif@ewubd.edu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                wasif@ewubd.edu
+              </a>
+              <a class="reference-link" href="tel:+8809666775577">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                (+880) 9666775577
+              </a>
+            </div>
+
+            <a class="button secondary small" href="https://drive.google.com/file/d/1gM2UIurz8ibqSKWdS72Ej64P_mmeuj5e/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Ahmed Wasif Reza’s recommendation letter (opens in a new tab)">
+              View Recommendation Letter
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </article>
+
+          <article class="reference-card glass spotlight">
+            <div class="reference-head">
+              <span class="reference-avatar" aria-hidden="true">RI</span>
+              <div>
+                <h3 class="reference-name">Dr. Raihan Ul Islam</h3>
+                <span class="reference-role">Associate Professor</span>
+              </div>
+            </div>
+
+            <blockquote class="reference-quote">
+              <p>I taught him Artificial Intelligence and Machine Learning. He is independent and thorough in research and reliable in group work. I strongly recommend him for graduate studies.</p>
+            </blockquote>
+
+            <div class="reference-contact">
+              <a class="reference-link" href="mailto:raihan.islam@ewubd.edu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                raihan.islam@ewubd.edu
+              </a>
+              <a class="reference-link" href="tel:+8809666775577">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+                (+880) 9666775577
+              </a>
+            </div>
+
+            <a class="button secondary small" href="https://drive.google.com/file/d/1fLaY0G-ymhinRs7XppGw7IUGruKnzx_l/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Raihan Ul Islam’s recommendation letter (opens in a new tab)">
+              View Recommendation Letter
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">08 · Contact</div>
+            <div class="eyebrow">09 · Contact</div>
             <h2>Let’s discuss the<br><span class="gradient">problem worth solving.</span></h2>
           </div>
           <p class="lead">Open to data analysis, machine learning, AI automation, research and software opportunities.</p>
@@ -1299,7 +1448,7 @@
             <div class="contact-socials">
               <a class="social-link" href="https://github.com/Tansiv" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a class="social-link" href="https://tansiv.github.io/Tansiv_Jubayer_portfolio-website/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-              <a class="social-link" href="assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">Download CV</a>
+              <a class="social-link" href="./assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">Download CV</a>
             </div>
           </article>
 
@@ -1960,6 +2109,24 @@
     }, { threshold: .1 });
 
     document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    /* References — staggered scroll reveal (100ms / 200ms / 300ms) */
+    const referenceCards = [...document.querySelectorAll(".reference-card")];
+    const referenceDelays = [100, 200, 300];
+
+    const referenceObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const card = entry.target;
+        const delay = reduceMotion ? 0 : referenceDelays[Math.min(referenceCards.indexOf(card), 2)];
+
+        setTimeout(() => card.classList.add("visible"), delay);
+        observer.unobserve(card);
+      });
+    }, { threshold: .15, rootMargin: "0px 0px -36px 0px" });
+
+    referenceCards.forEach(card => referenceObserver.observe(card));
 
     /* Counters */
     function formatCounter(value, target, suffix) {
