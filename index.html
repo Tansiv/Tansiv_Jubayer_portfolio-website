@@ -1192,6 +1192,51 @@
     .cursor-ring.text-mode{width:2px;height:28px;border-radius:2px;opacity:.8;mix-blend-mode:normal;background:linear-gradient(180deg,var(--indigo),var(--emerald));filter:none}
     .aurora-blobs{transform:translate3d(0,calc(var(--scroll-phase,0)*-12px),0) scale(calc(1 + var(--scroll-phase,0)*.025));filter:hue-rotate(calc(var(--scroll-phase,0)*24deg));transition:filter .35s linear;will-change:transform,filter}
     @media(prefers-reduced-motion:reduce){.aurora-blobs{transform:none!important;filter:none!important}.cursor-dot,.cursor-ring{display:none!important}}
+    /* Small-screen finishing pass: prevent clipped content and keep touch layouts comfortable. */
+    @media(max-width:640px){
+      html,body{width:100%;max-width:100%;overflow-x:clip}
+      .container{width:calc(100% - 28px);max-width:100%}
+      .section{padding-block:clamp(42px,9vw,58px)}
+      .section-head{width:100%;min-width:0}
+      .section-head>*,.profile-grid>*,.contact-grid>*,.evidence-shell>*,.experience-card>*{min-width:0}
+      .hero{padding-top:84px;padding-bottom:28px}
+      .hero-grid{width:calc(100% - 24px);max-width:100%;min-width:0}
+      .hero-copy h1{font-size:clamp(2.2rem,10.6vw,3.5rem);overflow-wrap:anywhere}
+      .role-wrap{min-width:0;overflow-wrap:anywhere}
+      .hero-copy .lead,.lead,p{overflow-wrap:anywhere}
+      .hero-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+      .hero-proof div{padding-inline:8px;min-width:0}
+      .hero-proof span{font-size:.58rem;line-height:1.4}
+      .project-grid,.all-project-grid,.credential-grid,.reference-grid,.contact-grid,.profile-grid{grid-template-columns:minmax(0,1fr)}
+      .all-project-card{display:grid;grid-template-columns:minmax(108px,36%) minmax(0,1fr)}
+      .all-project-card .project-preview{height:100%;min-height:126px;border:0;border-right:1px solid var(--line)}
+      .project-tabs-row{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 2px 9px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+      .project-tab{flex:0 0 auto;min-height:44px;scroll-snap-align:start}
+      .project-preview{height:clamp(112px,34vw,150px)}
+      .project-body{padding:15px}
+      .project-links,.tags,.hero-actions,.hero-socials{max-width:100%}
+      .project-links .button,.hero-actions .button{min-height:44px}
+      .field-row{grid-template-columns:minmax(0,1fr)}
+      input,textarea,select{max-width:100%;font-size:16px}
+      .nav{top:max(6px,env(safe-area-inset-top));width:calc(100% - 12px);max-width:100%;gap:4px}
+      .nav-actions{gap:4px;min-width:0}
+      .availability{display:none}
+      .nav-cv .button{min-height:44px}
+      .mobile-menu{max-height:calc(100dvh - 74px);overflow-y:auto;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+      .modal-card,.dialog-card{width:min(100% - 20px,560px);max-height:calc(100dvh - 24px);overflow:auto}
+      .aurora-blobs{opacity:.75;contain:strict}
+      .blob{filter:blur(64px);opacity:.11}
+      #bg-scene canvas{opacity:.2}
+    }
+    @media(max-width:380px){
+      .container{width:calc(100% - 20px)}
+      .hero-grid{width:calc(100% - 18px)}
+      .hero-copy{padding:18px 14px}
+      .hero-proof div{padding-inline:5px}
+      .hero-proof span{font-size:.52rem}
+      .all-project-card-body{padding:10px}
+      .nav-cv .button{padding-inline:8px;font-size:.68rem}
+    }
   </style>
 </head>
 
@@ -2145,8 +2190,17 @@
         renderer.render(scene, camera);
       }
 
-      function loop() { if (!running) return; renderFrame(); frameId = requestAnimationFrame(loop); }
-      function startScene() { if (running || reduceMotion) return; running = true; loop(); }
+      const frameInterval = smallScreen ? 1000 / 30 : 1000 / 60;
+      let previousFrame = 0;
+      function loop(now = 0) {
+        if (!running) return;
+        if (!previousFrame || now - previousFrame >= frameInterval) {
+          previousFrame = now;
+          renderFrame();
+        }
+        frameId = requestAnimationFrame(loop);
+      }
+      function startScene() { if (running || reduceMotion || document.hidden) return; running = true; previousFrame = 0; frameId = requestAnimationFrame(loop); }
       function stopScene() { running = false; cancelAnimationFrame(frameId); }
 
       document.addEventListener("visibilitychange", () => document.hidden ? stopScene() : startScene());
