@@ -37,53 +37,47 @@ The site uses semantic HTML, custom responsive CSS, and browser-native JavaScrip
 
 | Area | Highlights |
 | --- | --- |
-| Projects | Six selected projects, category filters, case-study dialogs, and a locally saved shortlist |
+| Projects | Ten selected projects, category filters, case-study dialogs, and a locally saved shortlist |
 | Research | Four publication entries across forecasting, computer vision, agriculture, and predictive modelling |
 | Profile | Experience, education, services, certifications, and downloadable CV |
 | Navigation | Responsive menu, keyboard-accessible quick navigation, and scroll progress |
 | Presentation | Light and dark themes, responsive layouts, motion effects, and reduced-motion support |
-| Contact | Client-side validation, email-draft fallback, and optional n8n form delivery |
-| Assistant | ThireenAI portfolio chat powered by the n8n chat widget |
+| Contact | Client-side validation and a prepared email draft |
+| Motion | Three.js scene, GSAP transitions, Lenis scrolling when CDN libraries load, phrase-based hero motion, and lightweight parallax |
 | Metadata | Open Graph tags, a Person JSON-LD profile, page description, and SVG favicon |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    V[Visitor] --> UI[Portfolio page<br/>index.html + styles.css]
-    UI --> JS[Vanilla JavaScript]
+    V[Visitor] --> UI[Single-page site<br/>index.html]
+    UI --> JS[Embedded vanilla JavaScript]
     JS --> P[Project cards, filters<br/>and case studies]
     JS --> S[Skills, theme<br/>and saved shortlist]
     JS --> F[Contact form]
-    F -->|Default| M[Visitor email app]
-    F -->|Optional configuration| W[n8n form workflow]
-    UI --> C[ThireenAI chat widget]
-    C --> N[n8n chat workflow]
+    F --> M[Visitor email app]
+    UI --> CDN[Fonts, Three.js, GSAP<br/>and Lenis from CDNs]
 ```
 
 <p align="center"><em>Figure 1. Browser-side portfolio features and optional external integrations.</em></p>
 
 ## Technology
 
-- **HTML5** for semantic structure and metadata
-- **CSS3** for responsive layouts, themes, motion, and the visual system
-- **Vanilla JavaScript** for project and skill rendering, navigation, filtering, and form behavior
-- **n8n Chat** for the embedded ThireenAI assistant
+- **HTML5** in `index.html` for semantic structure, metadata, and page content
+- **CSS3** embedded in `index.html` for responsive layouts, themes, motion, and the visual system
+- **Vanilla JavaScript** embedded in `index.html` for navigation, filtering, dialogs, and form behavior
 - **GitHub Pages** for static hosting
 
 ## Repository contents
 
 ```text
 .
-├── index.html                 # Page content, metadata, and chat initialization
-├── styles.css                 # Design tokens, components, and responsive styling
-├── script.js                  # Project data, rendering, interactions, and form logic
+├── index.html                 # Page content, embedded styles, and interactions
 ├── README.md                  # Project overview and developer guide
 └── assets/
-    ├── favicon.svg            # Browser and README monogram
     ├── my_photo.jpg           # Optimized portfolio portrait
-    ├── my_photo.png           # Original portrait source
-    └── Tansiv_Jubayer_CV.pdf  # Downloadable CV
+    ├── favicon.svg            # Browser and README monogram
+    └── Tansiv Jubayer_Resume.pdf # Downloadable CV
 ```
 
 ## Run locally
@@ -102,26 +96,46 @@ Open [http://localhost:8000](http://localhost:8000) in a browser. You can also o
 
 | Change | File |
 | --- | --- |
-| Hero, research, profile, contact details, and links | `index.html` |
-| Project descriptions, categories, outcomes, and skills | `script.js` |
-| Colors, typography, layout, and responsive behavior | `styles.css` |
+| Page copy, project cards, research, profile, contact details, and links | `index.html` |
+| Colors, typography, component styles, and responsive behavior | Embedded `<style>` in `index.html` |
+| Navigation, filters, dialogs, theme, and contact behavior | Embedded `<script>` in `index.html` |
 | Portrait, favicon, or CV | `assets/` |
 
-Projects and skill groups are maintained as JavaScript data and rendered into the page. Keep professional claims, publication details, project metrics, and links accurate when editing them. The main design tokens are defined near the beginning of `styles.css`.
+Project and skill content is authored in the page and rendered through DOM APIs where needed. Keep professional claims, publication details, project metrics, and links accurate when editing them. Design tokens are defined in the embedded stylesheet's custom property blocks.
 
-## Contact and chatbot integrations
+## Visual system
+
+The visual layer combines restrained Northern Lights color with the existing portfolio content and controls:
+
+- **Glassmorphism:** translucent cards and navigation use restrained blur, layered shadows, and a subtle iridescent edge.
+- **Aurora and gradient mesh:** deep ink surfaces sit below soft violet, glacier blue, and mint gradients. Dark mode is the first-visit default; a saved light or dark choice takes precedence.
+- **Liquid Glass:** cards and navigation use translucent fills, 18px backdrop blur, restrained saturation, hairline borders, and inner highlights.
+- **Typography and motion:** the existing responsive grid anchors subtle entrance and hover motion. A passive scroll listener schedules parallax updates through `requestAnimationFrame` and changes only composited transforms.
+- **Landing page:** a single glass hero surface brings the introduction and profile code panel together; the animated role line switches complete phrases to remain legible.
+- **Accessibility:** body copy uses high-contrast neutral colors, controls retain visible focus indicators and 44px touch targets, and reduced-motion preference disables parallax and looping backgrounds.
+- **Brand:** the header uses `assets/favicon.svg`, preserving the supplied monogram artwork.
+
+Core visual tokens include:
+
+| Token group | Values |
+| --- | --- |
+| Base | Deep ink `#070511` and soft paper neutrals for light mode |
+| Accents | Muted violet, glacier blue, and aurora mint drawn from the brand mark |
+| Surfaces | Translucent fills, 18px blur, hairline borders, and soft elevation shadows |
+
+The values live as custom properties in `index.html` so dark and light themes can share one component layer.
+
+## Contact and external services
 
 ### Contact form
 
-The form validates the visitor's name, email, and message in the browser; topic is optional metadata. By default, it opens a prepared email to `jtansiv@gmail.com`; it does not require a backend.
+The form validates the visitor's name, email, subject, and message in the browser, then opens a prepared email to `jtansiv@gmail.com`. It does not submit form data to a server.
 
-To send form submissions to your own n8n workflow, set `N8N_WEBHOOK_URL` near the contact-form logic in `script.js` to an HTTPS production webhook. Configure the workflow to accept the JSON payload, allow the deployed site origin through CORS, and return a successful response when the message is accepted.
+### External assets
 
-### ThireenAI
+Google Fonts, Three.js, GSAP/ScrollTrigger, and Lenis are loaded from CDNs. The page remains a static site, but those fonts and animation enhancements need an internet connection.
 
-The portfolio assistant is initialized in `index.html` with the `@n8n/chat` package from jsDelivr and a configured n8n chat workflow. The browser must be online for the external font, chat package, and assistant service to load.
-
-> **Security:** Browser-side webhook URLs are public. Never put API keys, credentials, or private tokens in HTML or JavaScript. Add rate limiting, spam controls, and server-side validation to workflows that process visitor input.
+> **Security:** Never put API keys, credentials, or private tokens in a static site. If a server endpoint is added later, validate and protect submissions on the server.
 
 ## Deploy with GitHub Pages
 
@@ -147,18 +161,22 @@ If this project was useful or you would like to follow its updates, you can [sta
 ## Accessibility and performance
 
 - Semantic landmarks and a skip link support assistive technology and keyboard navigation.
-- Interactive controls expose accessible labels and state; dialogs and quick navigation support keyboard use.
-- Reduced-motion preferences are respected.
+- Icon-only buttons have descriptive accessible names; tab controls expose their selected state, and dialogs and quick navigation support keyboard use.
+- High-visibility focus rings and high-contrast text/button colors support WCAG AA contrast targets.
+- `prefers-reduced-motion` disables decorative motion; `prefers-reduced-transparency` provides opaque surface fallbacks.
 - The hero portrait declares dimensions and uses prioritized loading to reduce layout shift.
 - Project and skill content is rendered with DOM APIs rather than interpolated HTML strings.
 - Theme and shortlist preferences use browser storage when it is available.
+
+## Build and verification
+
+This is a static site with no package manager, linter, type checker, or production build step. Run it locally with `python -m http.server 8000`, then check the page in a browser at desktop and mobile widths. Deploy the project root directly to GitHub Pages.
 
 ## Further reading
 
 - [GitHub README guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 - [GitHub Mermaid diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
 - [GitHub Pages documentation](https://docs.github.com/en/pages)
-- [n8n Chat documentation](https://www.npmjs.com/package/@n8n/chat)
 - [Shields.io badge documentation](https://shields.io/)
 
 ## Content and reuse
