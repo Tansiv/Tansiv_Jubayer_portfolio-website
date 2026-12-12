@@ -342,6 +342,15 @@
     .project-panel.active{display:block}
 
     .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .all-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .all-project-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--depth-1);transition:translate .32s var(--ease),border-color .3s,box-shadow .3s}
+    .all-project-card:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--indigo) 45%,var(--line-strong));box-shadow:0 22px 48px -32px rgba(106,119,220,.3)}
+    .all-project-card .project-preview{height:clamp(110px,13vw,170px);border-bottom:1px solid var(--line)}
+    .all-project-card-body{display:grid;gap:12px;padding:16px}
+    .all-project-card h3{font-size:1rem;line-height:1.25}
+    .all-project-card .project-links{margin:0;gap:7px}
+    @media(max-width:760px){.all-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+    @media(max-width:480px){.all-project-grid{grid-template-columns:1fr}.all-project-card{display:grid;grid-template-columns:minmax(110px,36%) minmax(0,1fr)}.all-project-card .project-preview{height:100%;min-height:122px;border-bottom:0;border-right:1px solid var(--line)}.all-project-card-body{align-content:center;gap:9px;padding:12px}.all-project-card h3{font-size:.9rem}}
 
     /* compact card */
     .project{transition:border-color .3s,box-shadow .4s,transform .35s var(--ease)}
@@ -1639,6 +1648,9 @@
 
           </div>
         </div>
+        <div class="project-panel" id="panel-all" role="tabpanel" aria-label="All projects">
+          <div class="all-project-grid" id="allProjectGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -2249,6 +2261,33 @@
     /* ===== Project category tabs ===== */
     const projectTabs = [...document.querySelectorAll(".project-tab")];
     const projectPanels = [...document.querySelectorAll(".project-panel")];
+    const allProjectGrid = document.getElementById("allProjectGrid");
+    let allProjectsBuilt = false;
+
+    function buildAllProjectsView() {
+      if (allProjectsBuilt) return;
+      ["web", "ml", "ai", "data"].forEach(category => {
+        const sourcePanel = document.getElementById(`panel-${category}`);
+        sourcePanel.querySelectorAll(".project").forEach(source => {
+          const tile = document.createElement("article");
+          tile.className = "all-project-card";
+          const preview = source.querySelector(".project-preview")?.cloneNode(true);
+          if (preview) {
+            preview.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+            tile.appendChild(preview);
+          }
+          const body = document.createElement("div");
+          body.className = "all-project-card-body";
+          const heading = source.querySelector("h3")?.cloneNode(true);
+          if (heading) body.appendChild(heading);
+          const links = source.querySelector(".project-links")?.cloneNode(true);
+          if (links) body.appendChild(links);
+          tile.appendChild(body);
+          allProjectGrid.appendChild(tile);
+        });
+      });
+      allProjectsBuilt = true;
+    }
 
     projectTabs.forEach(tab => {
       tab.addEventListener("click", () => {
@@ -2258,7 +2297,8 @@
         tab.classList.add("active");
         tab.setAttribute("aria-selected", "true");
         if (tab.dataset.panel === "all") {
-          projectPanels.forEach(p => p.classList.add("active"));
+          buildAllProjectsView();
+          document.getElementById("panel-all").classList.add("active");
           if (window.ScrollTrigger) ScrollTrigger.refresh();
           return;
         }
