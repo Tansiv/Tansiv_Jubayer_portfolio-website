@@ -37,7 +37,7 @@ The site uses semantic HTML, custom responsive CSS, and browser-native JavaScrip
 
 | Area | Highlights |
 | --- | --- |
-| Projects | Ten projects across Full Stack Development, AI/ML, AI & Automation, and Data Analytics, plus a compact three-column All overview |
+| Projects | Eleven projects across Full Stack Development, AI/ML, AI & Automation, and Data Analytics, plus a compact three-column All overview |
 | Research | Four publication entries across forecasting, computer vision, agriculture, and predictive modelling |
 | Profile | Experience, education, services, certifications, and downloadable CV |
 | Navigation | Responsive menu, keyboard-accessible quick navigation, and scroll progress |
