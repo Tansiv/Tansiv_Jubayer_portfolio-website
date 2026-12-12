@@ -1177,6 +1177,15 @@
     #panel-ml .project:hover .project-preview{filter:saturate(1.16) brightness(1.06)}
     #panel-ml .project:hover .attention-grid i{animation-duration:2.2s}
     @media(prefers-reduced-motion:reduce){.hex-ring{animation:none!important}#panel-ml .project:hover .project-preview{filter:none}}
+    /* Organic cursor light: diffuse aurora glow replaces the mechanical ring. */
+    .cursor-dot{display:none!important}
+    .cursor-ring{width:72px;height:72px;border:0;border-radius:58% 42% 48% 52% / 46% 54% 46% 54%;mix-blend-mode:screen;opacity:.76;background:radial-gradient(ellipse at 38% 36%,rgba(163,172,255,.4),rgba(109,196,195,.2) 38%,rgba(141,105,223,.1) 62%,transparent 76%);filter:blur(7px);transition:width .3s var(--ease),height .3s var(--ease),opacity .25s,filter .3s;will-change:transform}
+    .cursor-ring::after{content:"";position:absolute;inset:15%;border-radius:inherit;background:radial-gradient(ellipse,rgba(177,236,218,.26),transparent 72%);filter:blur(8px)}
+    .cursor-ring.hover{width:104px;height:88px;opacity:.94;filter:blur(5px);border:0;background:radial-gradient(ellipse at 35% 40%,rgba(161,169,255,.48),rgba(104,205,182,.3) 42%,rgba(142,105,223,.16) 68%,transparent 78%)}
+    .cursor-ring.down{width:58px;height:58px;opacity:.9;filter:blur(9px);border:0}
+    .scroll-progress{height:3px;background:linear-gradient(90deg,#8b69df 0%,#759fe8 48%,#75cdb0 100%);box-shadow:0 0 12px rgba(117,159,232,.38);transform-origin:left;will-change:width}
+    #bg-scene,.blob,.hero::before{transition:transform .16s linear}
+    @media(prefers-reduced-motion:reduce){.cursor-ring{display:none!important}#bg-scene,.blob,.hero::before{transition:none!important}}
   </style>
 </head>
 
@@ -1438,7 +1447,7 @@
         </div>
 
         <!-- AI & Automation -->
-        <div class="project-panel active" id="panel-ai" role="tabpanel">
+        <div class="project-panel" id="panel-ai" role="tabpanel">
           <div class="project-grid">
 
             <article class="project glass spotlight">
@@ -1558,7 +1567,7 @@
         </div>
 
         <!-- Web Development -->
-        <div class="project-panel" id="panel-web" role="tabpanel">
+        <div class="project-panel active" id="panel-web" role="tabpanel">
           <div class="project-grid">
 
             <article class="project glass spotlight">
