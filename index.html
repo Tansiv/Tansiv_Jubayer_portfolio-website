@@ -1189,7 +1189,6 @@
     @media(hover:hover) and (pointer:fine){body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor [role="button"],body.has-cursor [data-cursor]{cursor:none!important}}
     .cursor-dot{z-index:302;width:5px;height:5px;border-radius:50%;background:#effffb;box-shadow:0 0 8px rgba(155,217,194,.55);mix-blend-mode:normal}
     .cursor-ring{z-index:301;transition:width .28s var(--ease),height .28s var(--ease),opacity .28s,filter .28s;filter:hue-rotate(calc(var(--scroll-phase,0)*24deg))}
-    .cursor-ring.text-mode{width:2px;height:28px;border-radius:2px;opacity:.8;mix-blend-mode:normal;background:linear-gradient(180deg,var(--indigo),var(--emerald));filter:none}
     .aurora-blobs{transform:translate3d(0,calc(var(--scroll-phase,0)*-12px),0) scale(calc(1 + var(--scroll-phase,0)*.025));filter:hue-rotate(calc(var(--scroll-phase,0)*24deg));transition:filter .35s linear;will-change:transform,filter}
     @media(prefers-reduced-motion:reduce){.aurora-blobs{transform:none!important;filter:none!important}.cursor-dot,.cursor-ring{display:none!important}}
     /* Small-screen finishing pass: prevent clipped content and keep touch layouts comfortable. */
@@ -1237,6 +1236,41 @@
       .all-project-card-body{padding:10px}
       .nav-cv .button{padding-inline:8px;font-size:.68rem}
     }
+    /* Compact hero proportions keep the integrated surface in view on common screens. */
+    .hero{min-height:100svh;padding:clamp(82px,10vh,102px) 0 clamp(18px,3vh,30px)}
+    .hero-grid{min-height:0}
+    .hero-copy{padding:clamp(22px,2.7vw,38px)}
+    .hero-visual{padding:clamp(20px,2.7vw,38px)}
+    .hero-copy h1{font-size:clamp(2.8rem,5.5vw,5.1rem);margin-bottom:16px}
+    .hero-copy .lead{margin-bottom:18px;line-height:1.62}
+    .hero-top-row{margin-bottom:14px}
+    .hero-photo{width:64px;height:64px}
+    .hero-proof{margin-top:18px}
+    .hero-visual-note{font-size:.56rem}
+    @media(max-height:760px) and (min-width:901px){
+      .hero{padding-top:82px;padding-bottom:16px}
+      .hero-copy{padding:22px 30px}
+      .hero-copy h1{font-size:clamp(2.6rem,5vw,4.5rem);margin-bottom:12px}
+      .hero-copy .lead{font-size:.94rem;line-height:1.5;margin-bottom:14px}
+      .hero-photo{width:54px;height:54px}
+      .hero-top-row{margin-bottom:10px}
+      .hero-proof{margin-top:14px}
+      .terminal-body{padding:17px 22px;line-height:1.7}
+    }
+    @media(max-width:900px){.hero{padding-top:94px;padding-bottom:28px}}
+    @media(max-width:520px){.hero{padding-top:82px;padding-bottom:20px}.hero-copy h1{font-size:clamp(2.35rem,10.5vw,3.35rem);margin-bottom:14px}.hero-copy .lead{margin-bottom:14px}}
+    @media(min-width:901px){
+      .hero-grid{width:min(1080px,calc(100vw - 64px));max-width:1080px;height:auto;min-height:min(610px,calc(100svh - 132px));grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto}
+      .hero-copy{min-height:0;padding:clamp(28px,3.2vw,46px)}
+      .hero-visual{min-height:0;padding:clamp(22px,3vw,38px);border-top:0;border-left:1px solid var(--line)}
+      .hero-copy h1{font-size:clamp(2.6rem,4.6vw,4.5rem);margin-bottom:14px}
+      .hero-copy .lead{font-size:1rem;line-height:1.58;margin-bottom:16px}
+      .hero-top-row{margin-bottom:12px}.hero-photo{width:58px;height:58px}.hero-proof{margin-top:16px}
+      .hero-visual-note{display:flex}.terminal-body{padding:clamp(14px,1.8vw,22px);font-size:clamp(.66rem,.75vw,.76rem);line-height:1.7}
+    }
+    @media(max-width:1100px) and (min-width:901px){.hero-grid{width:calc(100vw - 48px);min-height:560px}.hero-copy{padding:26px}.hero-visual{padding:22px}}
+    @media(max-width:900px){.hero-grid{width:min(760px,calc(100% - 32px));height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.hero-visual{border-top:1px solid var(--line);border-left:0}}
+    .hero-copy .caret{display:none!important}
   </style>
 </head>
 
@@ -1313,7 +1347,7 @@
             </div>
           </div>
           <h1 class="chromatic">Building evidence from<span class="role-wrap"><span class="role-keeper" aria-hidden="true">predictive models.</span><span id="role">complex data.</span><span class="caret"></span></span></h1>
-          <p class="lead">I’m Tansiv Jubayer, a data analyst and machine learning professional. I turn research and operational data into clear analysis, reliable models, and practical automation.</p>
+          <p class="lead">I’m Tansiv Jubayer, a data analyst and machine learning professional. I build clear analysis, dependable models, and practical automation from research and operational data.</p>
           <div class="hero-actions">
             <a class="button primary magnetic" href="#projects">View selected work <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="button secondary magnetic" href="./assets/Tansiv%20Jubayer_Resume.pdf" download="Tansiv Jubayer_Resume.pdf">Download CV</a>
@@ -1965,8 +1999,8 @@
       };
       addEventListener("pointermove",moveCursor,{passive:true});
       const cursorTarget=event=>event.target.closest?.(interactiveSelector);
-      document.addEventListener("pointerover",event=>{if(cursorTarget(event))cursorRing.classList.add("hover");if(event.target.matches?.("input,textarea,[contenteditable=true]"))cursorRing.classList.add("text-mode")});
-      document.addEventListener("pointerout",event=>{const from=cursorTarget(event),to=event.relatedTarget?.closest?.(interactiveSelector);if(from&&from!==to)cursorRing.classList.remove("hover");if(event.target.matches?.("input,textarea,[contenteditable=true]"))cursorRing.classList.remove("text-mode")});
+      document.addEventListener("pointerover",event=>{if(cursorTarget(event))cursorRing.classList.add("hover")});
+      document.addEventListener("pointerout",event=>{const from=cursorTarget(event),to=event.relatedTarget?.closest?.(interactiveSelector);if(from&&from!==to)cursorRing.classList.remove("hover")});
       addEventListener("pointerdown",()=>cursorRing.classList.add("down"));
       addEventListener("pointerup",()=>cursorRing.classList.remove("down"));
       document.documentElement.addEventListener("mouseleave", () => {

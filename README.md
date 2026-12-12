@@ -1,70 +1,67 @@
 ﻿# Tansiv Jubayer — Portfolio
 
-A responsive, single-page portfolio presenting Tansiv Jubayer’s work across full stack development, AI/ML, AI automation, data analytics, research, and professional experience.
+A responsive portfolio for Tansiv Jubayer, presenting work in full stack development, AI/ML, AI automation, data analytics, research, and professional experience.
 
 [Visit the live portfolio](https://tansiv.github.io/Tansiv_Jubayer_portfolio-website/) · [Contact](mailto:jtansiv@gmail.com) · [Report an issue](https://github.com/Tansiv/Tansiv_Jubayer_portfolio-website/issues)
 
 ## Project overview
 
-The site is built with semantic HTML, embedded CSS, and browser-native JavaScript. The complete application lives in `index.html`; it has no framework, package manager, build step, or server-side component. GitHub Pages serves the repository root directly.
+The site is a static, single-page application built with semantic HTML, embedded CSS, and browser-native JavaScript. The complete portfolio implementation is in `index.html`; there is no framework, package manager, build step, or backend. GitHub Pages serves the repository root.
 
-## Portfolio sections and features
+## Portfolio content
 
-- **Profile and evidence:** professional summary, skills, and evidence panels.
+- **Profile and evidence:** summary, skills, selected outcomes, and evidence panels.
 - **Experience and education:** roles, academic background, credentials, and references.
-- **Selected work:** 11 projects in Full Stack Development, AI/ML, AI & Automation, and Data Analytics. Category tabs retain the full project cards. The **All** tab builds a compact, responsive overview from those same cards, including their preview effects, titles, and links.
+- **Selected work:** 11 projects across Full Stack Development, AI/ML, AI & Automation, and Data Analytics. Each category shows the full project cards. The **All** tab creates a compact responsive grid from the same projects, with visual previews, titles, and original links.
 - **Research:** four IEEE and Springer publications, including the earthquake magnitude prediction survey.
-- **Contact:** validated client-side form that prepares an email, plus direct contact channels.
-- **Site controls:** responsive navigation, persistent dark/light theme choice, shortlist controls, dialogs, and scroll progress.
+- **Contact:** validated client-side enquiry form, direct contact channels, and a prepared email flow.
 
-## Visual and motion system
+## Design, responsive layout, and motion
 
-- A deep ink canvas with restrained violet, glacier blue, and mint aurora gradients, plus a light theme.
-- Frosted glass navigation and cards with subtle borders, blur, and layered shadows.
-- Responsive layouts with reduced-motion support.
-- An optional desktop cursor with a crisp dot, trailing aurora halo, interactive hover states, and text-field beam. It activates only for fine hover pointers; touch and reduced-motion users keep the native cursor.
-- Scroll progress and subtle parallax shift the background aurora according to page position. Cursor glow and aurora share the scroll phase.
-- Motion uses transforms and opacity where practical and honors `prefers-reduced-motion`.
+The visual system uses a deep ink base with restrained violet, glacier-blue, and mint aurora accents. Frosted glass panels, fine borders, and layered shadows distinguish navigation, cards, and controls. A light theme is also available and the visitor’s theme choice is saved when browser storage is available.
+
+The homepage hero is a unified card with a maximum desktop width of 1080px. Its introduction and code panel sit side by side on larger screens and stack on tablet and mobile widths. The card height follows its content instead of forcing a large fixed square. Project grids, navigation, forms, dialogs, and touch-scrollable category tabs adapt to narrow screens.
+
+Motion includes a complete-phrase hero title transition, project-preview animations, hover feedback, scroll progress, and a subtle scroll-reactive aurora. On desktop fine-pointer devices, the custom cursor uses a crisp dot and a soft trailing aurora halo. The earlier text-input beam effect is removed; text fields retain their native selection and caret behavior.
+
+The Three.js background targets up to 60 FPS on larger screens and 30 FPS on small screens, uses a reduced pixel ratio on mobile, and pauses while the document is hidden. The custom cursor is limited to devices with hover and a fine pointer. `prefers-reduced-motion` disables decorative motion and restores native cursor behavior.
 
 ## Repository structure
 
 ```text
 .
-├── index.html                 # Portfolio markup, styles, and JavaScript
-├── README.md                  # Project documentation
+├── index.html                   # Portfolio markup, styles, and JavaScript
+├── README.md                    # Project documentation
 └── assets/
-    ├── favicon.svg            # Existing TJ brand mark
-    ├── my_photo.jpg           # Portfolio portrait
-    └── Tansiv Jubayer_Resume.pdf # Downloadable CV
+    ├── favicon.svg              # TJ brand mark
+    ├── my_photo.jpg             # Portfolio portrait
+    └── Tansiv Jubayer_Resume.pdf  # Downloadable CV
 ```
 
 ## Run locally
 
-No dependencies are required. With Python 3 installed, run:
+No dependencies are required. With Python 3 installed:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). You can also open `index.html` directly or use a static development server.
+Open [http://localhost:8000](http://localhost:8000). You can also open `index.html` directly or use a static server.
 
-## Editing the portfolio
+## Editing
 
-Page copy, projects, publications, styles, interaction logic, and metadata are maintained in `index.html`. Update images, the favicon, and the CV in `assets/`. Keep project outcomes, publication details, dates, and external links accurate when editing content.
+Page copy, projects, publications, styles, interactions, and metadata are maintained in `index.html`. Update the portrait, favicon, and CV in `assets/`. Keep project results, publication details, dates, and external URLs accurate.
 
-The contact form validates in the browser and opens a prefilled email to `jtansiv@gmail.com`; it does not send data to a backend. Google Fonts, Three.js, GSAP/ScrollTrigger, and Lenis are optional CDN resources. The page remains usable without those animation enhancements, though external resources require an internet connection.
+Google Fonts, Three.js, GSAP/ScrollTrigger, and Lenis are optional CDN resources. The page remains a static site and does not require them to serve the portfolio. The contact form validates in the browser and opens a prepared email to `jtansiv@gmail.com`; it does not submit information to a server.
 
 ## Deploy
 
-GitHub Pages should publish from the `main` branch and repository root (`/(root)`). No build command is needed. After deployment, check the live page at desktop and mobile widths, including navigation, category filters, the All overview, theme toggle, project links, portrait, CV download, and contact flow.
+Configure GitHub Pages to publish the `main` branch from the repository root (`/(root)`). No build command is needed. After deployment, review the page on desktop and mobile, including the category tabs, compact All overview, theme toggle, portrait, CV link, and contact flow.
 
-## Accessibility and performance
+## Accessibility and privacy
 
-- Semantic landmarks, keyboard-accessible controls, visible focus styling, and accessible tab state.
-- Reduced-motion settings disable cursor and decorative motion; touch devices retain native pointer behavior.
-- Theme preferences and saved project choices use browser storage when available.
-- No project content is submitted to a server by the contact form.
-
-## Content and reuse
-
-This repository contains personal identity, career, portrait, and project information. Please do not reuse those materials or claims without permission. No standalone open-source license is included.
+- Semantic landmarks, keyboard-operable controls, visible focus styles, and accessible tab state.
+- Reduced-motion support; touch users retain native pointer behavior.
+- Theme and saved-project preferences use browser storage when available.
+- Contact details and form content are not sent to a portfolio backend.
+- This repository contains personal identity, career, portrait, and project information. Please do not reuse it without permission. No standalone open-source license is included.
